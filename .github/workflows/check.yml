@@ -1,0 +1,41 @@
+name: Check review totals
+on:
+  schedule:
+    # Times are UTC. Abu Dhabi is UTC+4: 08:00 to 21:00, Saturday to Thursday.
+    - cron: '7,22,37,52 4-16 * * 0-4,6'
+    - cron: '7 17 * * 0-4,6'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/check.yml', 'checker/check.js']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: review-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read the public listing and rebuild the page
+        working-directory: checker
+        env:
+          SITE_DIR: ${{ github.workspace }}
+        run: |
+          npm install --no-save --no-audit --no-fund playwright-core@1.63.0
+          node check.js --no-push
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html checker/state.json
+          git commit -m "Update review counts" || exit 0
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
