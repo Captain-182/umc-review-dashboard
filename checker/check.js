@@ -122,7 +122,9 @@ function publish() {
   const state = JSON.parse(fs.readFileSync(file('state.json'), 'utf8'));
   const watch = JSON.parse(fs.readFileSync(file('watch.json'), 'utf8')).map((w) => ({ name: w.name, words: w.words }));
   const at = now();
-  const namesDue = !process.argv.includes('--skip-names') &&
+  // Name look-ups need a window; a Linux machine without a display can only do the totals.
+  const hasScreen = process.platform !== 'linux' || !!process.env.DISPLAY;
+  const namesDue = hasScreen && !process.argv.includes('--skip-names') &&
     (process.argv.includes('--names-now') || !state.watchAt || Date.now() - Date.parse(state.watchAt) > 170 * 60 * 1000);
   const { total, stars, names } = await readListing(namesDue ? async (page, listing) => {
     const sum = Object.values(listing.stars).reduce((a, b) => a + b, 0);
