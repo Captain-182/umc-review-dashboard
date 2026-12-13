@@ -7,12 +7,21 @@
   "4": 72,
   "5": 852
  },
- "lastCheck": "13 Dec, 15:47",
+ "lastCheck": "13 Dec, 15:50",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
   "13 Dec, 10:50: 1,184 → 1,185 (5 star +1)",
-  "13 Dec, 15:40: full read of the owner list: 1,186 reviews, 12 tracked reviewers no longer in it"
+  "13 Dec, 15:40: full read of the owner list: 1,186 reviews, 12 tracked reviewers no longer in it",
+  "13 Dec, 15:50: Obaid Alzaabi is showing publicly now",
+  "13 Dec, 15:50: Kazi Masum is showing publicly now",
+  "13 Dec, 15:50: Mohammad Almzrouei is showing publicly now",
+  "13 Dec, 15:50: Saif Almazrouei is showing publicly now",
+  "13 Dec, 15:50: Hashel Alsereidi is showing publicly now",
+  "13 Dec, 15:50: Ahmed Bakry is showing publicly now",
+  "13 Dec, 15:50: salem almur is showing publicly now",
+  "13 Dec, 15:50: Hikmat Khan is showing publicly now",
+  "13 Dec, 15:50: Agha Hamza is showing publicly now"
  ],
  "history": [
   {
@@ -192,6 +201,46 @@
   "Ahmed Alhmmadi": {
    "status": "showing",
    "since": "13 Dec, 15:40"
+  },
+  "Obaid Alzaabi": {
+   "status": "showing",
+   "since": "13 Dec, 15:50"
+  },
+  "Kazi Masum": {
+   "status": "showing",
+   "since": "13 Dec, 15:50"
+  },
+  "Mohammad Almzrouei": {
+   "status": "showing",
+   "since": "13 Dec, 15:50"
+  },
+  "Saif Almazrouei": {
+   "status": "showing",
+   "since": "13 Dec, 15:50"
+  },
+  "Hashel Alsereidi": {
+   "status": "showing",
+   "since": "13 Dec, 15:50"
+  },
+  "Ahmed Bakry": {
+   "status": "showing",
+   "since": "13 Dec, 15:50"
+  },
+  "salem almur": {
+   "status": "showing",
+   "since": "13 Dec, 15:50"
+  },
+  "Hikmat Khan": {
+   "status": "showing",
+   "since": "13 Dec, 15:50"
+  },
+  "Agha Hamza": {
+   "status": "showing",
+   "since": "13 Dec, 15:50"
+  },
+  "Haja Kuthbudeen": {
+   "status": "hidden",
+   "since": "13 Dec, 15:50"
   }
  },
  "owner": {
@@ -358,6 +407,6 @@
   ]
  },
  "watchCursor": 0,
- "watchAt": null,
- "watchAtText": "13 Dec, 15:40"
+ "watchAt": "2026-12-13T11:59:32.538Z",
+ "watchAtText": "13 Dec, 15:50"
 }
