@@ -50,7 +50,7 @@ function render(state) {
   const showing = pick((v) => v.status === 'showing');
   const gone = pick((v) => v.status === 'gone');
   const hidden = pick((v) => v.status === 'hidden');
-  const fresh = ((state.owner && state.owner.newest) || []).map((x) => `${x.name} (${x.stars}★, ${x.when})`);
+  const fresh = ((state.owner && state.owner.newest) || []).map((x) => `\u2068${x.name}\u2069 (${x.stars}★, ${x.when})`);
   const au = state.audit;
   const ow = state.owner;
   const sum = Object.values(stars).reduce((a, b) => a + b, 0);
@@ -120,7 +120,7 @@ ${au ? kpi('Found by wording', `${num(au.found)} of ${num(au.searchable)}`, `${n
 <section><h2>Count over time</h2><table><tr><th>Time</th><th>Total</th><th>5★</th><th>4★</th><th>3★</th><th>2★</th><th>1★</th></tr>${history}</table></section>
 <section class="live"><h2>Changes seen</h2><ul class="list">${changes}</ul></section>
 </div>
-${ow ? `<div class="note">Your owner list holds ${num(ow.total)} reviews and Google's public count is ${num(total)}. Google's public count can lag, or leave out a review it is holding back; this page cannot see which one.${au ? ` ${num(au.searchable)} reviews have enough wording to look up by their own text, and ${num(au.found)} of those were found by a signed-out search. The other ${num(au.total - au.searchable)} are star-only or too short to search.` : ''}</div>` : ''}
+${ow ? `<div class="note">Your owner list holds ${num(ow.total)} reviews and Google's public count is ${num(total)}. Google's public count can lag, or leave out a review it is holding back; this page cannot see which one.${au ? ` ${num(au.searchable)} reviews have enough wording to look up by their own text, and ${num(au.found)} of those were found by a signed-out search. The other ${num(ow.total - au.searchable)} are star-only or too short to search.` : ''}</div>` : ''}
 <div class="grid">
 ${panel('hidden', 'Not found by public search', `Looked up by their own wording and not found. Short wording like "very good garage" matches hundreds of reviews, so a miss is not proof a review is hidden${state.watchAtText ? ` (last look ${state.watchAtText})` : ''}. Rechecked about every 3 hours.`, hidden)}
 ${panel('gone', 'Gone', `Showing earlier; not in the owner list under that name${ow ? ` (${ow.at})` : ''}.`, gone)}
