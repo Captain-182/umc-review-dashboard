@@ -47,11 +47,10 @@ jobs:
 
           while true; do
             git pull --rebase --autostash -q || true
-            (cd checker && node check.js --no-push) || echo "check failed, page left as it was"
+            (cd checker && xvfb-run -a node check.js --no-push) || echo "check failed, page left as it was"
             git add index.html checker/state.json
             if git commit -q -m "Update review counts"; then
-              git pull --rebase -q || true
-              git push -q || echo "push failed"
+              for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done
               gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
             fi
             is_open || { echo "closed hours, stopping"; exit 0; }
