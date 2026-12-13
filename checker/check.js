@@ -69,7 +69,7 @@ function render(state) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <meta name="robots" content="noindex,nofollow">
 <title>Workshop reviews</title>
 <style>
@@ -104,12 +104,7 @@ details summary{cursor:pointer;color:#2b3a86;font-weight:600;margin-top:2px}
 <div class="top"><div><h1>Umar Mushtaq Auto Repairs: Google reviews</h1>
 <p><a href="${URL}" target="_blank" rel="noopener">Open the listing on Google Maps</a> to see the reviews yourself.</p>
 <p id="last">Last checked ${esc(state.lastCheck)} (Abu Dhabi time). Checked automatically about every 15 minutes, Saturday to Thursday, 8:00 to 21:00.</p></div>
-<div><button class="btn" id="go" type="button">Check now</button><p id="msg"></p></div></div>
-<div id="setup"><b>Set up Check now (once, on this device)</b>
-<ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub: new fine-grained token</a> (signed in as the repository owner).</li>
-<li>Name it "dashboard". Repository access: <i>Only select repositories</i> &rarr; umc-review-dashboard. Permissions &rarr; Repository &rarr; <i>Actions: Read and write</i>. Create it and copy it.</li>
-<li>Paste it here. It is saved only in this browser and never sent anywhere except GitHub.</li></ol>
-<input id="tok" type="password" placeholder="Paste token" autocomplete="off"><button id="save" type="button">Save</button> <button id="forget" type="button">Forget saved token</button></div>
+</div>
 <div class="kpis">
 ${kpi('Total on Google', num(total), `Public count, read from <a href="${URL}" target="_blank" rel="noopener">Google Maps</a>`)}
 ${kpi('Average rating', average.toFixed(2), `Google shows ${average.toFixed(1)}`)}
@@ -129,33 +124,7 @@ ${panel('new', 'New', `Newest reviews in the owner list${ow ? ` (${ow.at})` : ''
 </div>
 <section class="new"><h2>Showing publicly<b>${showing.length}</b></h2><p>Tracked reviews found by a signed-out search at the last look.</p><details><summary>Show the names</summary><div style="height:8px"></div>${chips(showing)}</details></section>
 </main>
-<script>
-(function(){
-var REPO='Captain-182/umc-review-dashboard',KEY='umc_gh_token',go=document.getElementById('go'),msg=document.getElementById('msg'),setup=document.getElementById('setup'),tok=document.getElementById('tok');
-function say(t){msg.textContent=t}
-function api(path,opt){opt=opt||{};var h={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};var t=localStorage.getItem(KEY);if(opt.auth&&t)h.Authorization='Bearer '+t;return fetch('https://api.github.com/repos/'+REPO+path,{method:opt.method||'GET',headers:h,body:opt.body})}
-function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
-document.getElementById('save').onclick=function(){var v=tok.value.trim();if(v){localStorage.setItem(KEY,v);tok.value='';setup.style.display='none';say('Saved. Press Check now.')}};
-document.getElementById('forget').onclick=function(){localStorage.removeItem(KEY);say('Token removed from this browser.')};
-go.onclick=async function(){
- if(!localStorage.getItem(KEY)){setup.style.display='block';say('Set up once, then press Check now again.');return}
- go.disabled=true;say('Starting the check…');
- try{
-  var since=Date.now()-5000;
-  var r=await api('/actions/workflows/check-now.yml/dispatches',{method:'POST',auth:true,body:JSON.stringify({ref:'main',inputs:{names:'false'}})});
-  if(r.status===401||r.status===403||r.status===404){if(r.status===401)localStorage.removeItem(KEY);setup.style.display='block';throw new Error('GitHub did not accept the token ('+r.status+'). Make a new one with Actions: Read and write.')}
-  if(r.status!==204)throw new Error('GitHub answered '+r.status);
-  say('Checking Google Maps… about a minute.');
-  var done=false;
-  for(var i=0;i<40&&!done;i++){await wait(6000);
-   var q=await api('/actions/workflows/check-now.yml/runs?per_page=1');var j=await q.json();var run=j.workflow_runs&&j.workflow_runs[0];
-   if(run&&Date.parse(run.created_at)>=since&&run.status==='completed'){done=true;if(run.conclusion!=='success')throw new Error('The check ended with: '+run.conclusion)}}
-  if(!done)throw new Error('Still running; reload this page in a minute.');
-  say('Done. Loading the new numbers…');await wait(25000);location.reload();
- }catch(e){say(e.message);go.disabled=false}
-};
-})();
-</script></body></html>
+</body></html>
 `;
 }
 
