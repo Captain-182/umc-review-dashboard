@@ -98,7 +98,7 @@ th{font-weight:600;color:#5a6275;font-size:13px;text-align:right;padding-bottom:
 </div>
 ${au ? `<header><p><b>Full check, ${esc(au.at)}.</b> Your owner list holds ${num(au.total)} reviews. ${num(au.searchable)} of them have enough wording to look up on Google as the public sees it: ${num(au.found)} were found, ${num(au.notFound)} were not. The other ${num(au.total - au.searchable)} have no text, or too little, to look up (star-only ratings, one-word reviews).</p></header>` : ''}
 <div class="grid">
-${panel('hidden', 'In your list, not shown publicly', `Not found by public search${state.watchAtText ? ` (last look ${state.watchAtText})` : ''}. Rechecked automatically about every 3 hours.`, hidden)}
+${panel('hidden', 'In your list, not found by public search', `Searched by their own wording and not found. Short wording like "very good garage" matches hundreds of reviews, so a miss is not proof it is hidden${state.watchAtText ? ` (last look ${state.watchAtText})` : ''}. Rechecked automatically about every 3 hours.`, hidden)}
 ${panel('gone', 'Gone', `Not in your owner list under that name any more${state.owner ? ` (${state.owner.at})` : ''}. They were showing before.`, gone)}
 ${panel('new', 'New', `Reviews from about the last 2 weeks${state.owner ? `, from your owner list on ${state.owner.at}` : ''}.`, fresh)}
 </div>
