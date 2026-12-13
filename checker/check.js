@@ -78,7 +78,7 @@ body{margin:0;background:#f4f5f7;color:#141a2b;font:16px/1.45 'Segoe UI',system-
 main{max-width:1040px;margin:0 auto;padding:28px 18px 48px}
 h1{margin:0;font-size:26px}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
-.top p{margin:2px 0 0;color:#5a6275;font-size:14px}
+.top p{margin:2px 0 0;color:#5a6275;font-size:14px} a{color:#2b3a86}
 button.btn{background:#2b3a86;color:#fff;border:0;font:inherit;font-weight:600;padding:10px 22px;border-radius:8px;cursor:pointer} button.btn[disabled]{opacity:.6;cursor:wait}
 #msg{margin:8px 0 0;font-size:14px;color:#5a6275;text-align:right}
 #setup{display:none;background:#fff;border-radius:10px;padding:14px 18px;margin:0 0 16px;border-left:5px solid #d08a12;font-size:14px}
@@ -102,6 +102,7 @@ td:first-child,th:first-child{text-align:left}
 details summary{cursor:pointer;color:#2b3a86;font-weight:600;margin-top:2px}
 </style></head><body><main>
 <div class="top"><div><h1>Umar Mushtaq Auto Repairs: Google reviews</h1>
+<p><a href="${URL}" target="_blank" rel="noopener">Open the listing on Google Maps</a> to see the reviews yourself.</p>
 <p id="last">Last checked ${esc(state.lastCheck)} (Abu Dhabi time). Checked automatically about every 15 minutes, Saturday to Thursday, 8:00 to 21:00.</p></div>
 <div><button class="btn" id="go" type="button">Check now</button><p id="msg"></p></div></div>
 <div id="setup"><b>Set up Check now (once, on this device)</b>
@@ -110,7 +111,7 @@ details summary{cursor:pointer;color:#2b3a86;font-weight:600;margin-top:2px}
 <li>Paste it here. It is saved only in this browser and never sent anywhere except GitHub.</li></ol>
 <input id="tok" type="password" placeholder="Paste token" autocomplete="off"><button id="save" type="button">Save</button> <button id="forget" type="button">Forget saved token</button></div>
 <div class="kpis">
-${kpi('Total on Google', num(total), 'Public count, read from Google Maps')}
+${kpi('Total on Google', num(total), `Public count, read from <a href="${URL}" target="_blank" rel="noopener">Google Maps</a>`)}
 ${kpi('Average rating', average.toFixed(2), `Google shows ${average.toFixed(1)}`)}
 ${ow ? kpi('Your owner list', num(ow.total), `${num(ow.stars['5'])} five-star, read ${esc(ow.at)}${gap ? `. ${num(Math.abs(gap))} ${gap > 0 ? 'more' : 'fewer'} than the public count` : ''}`) : ''}
 ${au ? kpi('Found by wording', `${num(au.found)} of ${num(au.searchable)}`, `${num(au.notFound)} not found (${esc(au.at)})`) : ''}
