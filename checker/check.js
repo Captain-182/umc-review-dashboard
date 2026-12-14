@@ -183,11 +183,19 @@ details.admin{background:#fff;border-radius:10px;padding:12px 18px;margin-top:16
 details.admin>summary{margin:0} .rep h2 b{font-size:22px;text-align:right}
 details.admin .grid{margin-top:14px}
 .tabr{position:absolute;opacity:0;pointer-events:none}
-.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.tabbar label{padding:10px 20px;border-radius:8px;background:#e1e4ed;color:#2b3a86;font-weight:600;cursor:pointer}
-#t1:checked~.tabbar label[for=t1],#t2:checked~.tabbar label[for=t2]{background:#2b3a86;color:#fff}
-#t1:focus-visible~.tabbar label[for=t1],#t2:focus-visible~.tabbar label[for=t2]{outline:3px solid #d08a12;outline-offset:2px}
-.pane{display:none} #t1:checked~#p1,#t2:checked~#p2{display:block}
+.tabbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:6px 0 4px}
+.tabbar label{padding:11px 24px;border-radius:10px;background:#e1e4ed;color:#2b3a86;font-weight:600;cursor:pointer;
+box-shadow:inset 0 2px 4px rgba(20,26,43,.14);transform:translateY(2px);
+transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease}
+.tabbar label:hover{background:#d3d8e7;transform:translateY(0)}
+.tabbar label:active{transform:translateY(1px) scale(.98)}
+#t1:checked~.tabbar label[for=t1],#t2:checked~.tabbar label[for=t2]{background:#2b3a86;color:#fff;transform:translateY(-4px);
+box-shadow:0 10px 18px -6px rgba(43,58,134,.55),0 2px 4px rgba(20,26,43,.2)}
+#t1:focus-visible~.tabbar label[for=t1],#t2:focus-visible~.tabbar label[for=t2]{outline:3px solid #d08a12;outline-offset:3px}
+.pane{display:none} #t1:checked~#p1,#t2:checked~#p2{display:block;animation:rise .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tabbar label,.pane{transition:none;animation:none!important}}
+body{-webkit-user-select:none;user-select:none;caret-color:transparent} .chips,.chips li{-webkit-user-select:text;user-select:text}
 .nw{white-space:nowrap;padding-left:10px}.bad{color:#c0392b;font-weight:600} .big{font-size:24px;font-weight:700}
 @media(max-width:600px){.bf{display:none} .chart text{font-size:21px} table.mv td:nth-child(2){padding-left:6px} .tabbar label{flex:1;text-align:center}} .kpi strong.ok,.kpi strong.bad{font-weight:700}
 table.mv td:nth-child(2){text-align:left;padding-left:12px} table.mv th:nth-child(2){text-align:left;padding-left:12px}
