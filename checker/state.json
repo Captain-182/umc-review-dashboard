@@ -1,13 +1,13 @@
 {
- "total": 1183,
+ "total": 1184,
  "stars": {
   "1": 143,
   "2": 33,
   "3": 80,
   "4": 72,
-  "5": 855
+  "5": 856
  },
- "lastCheck": "14 Dec, 06:24",
+ "lastCheck": "14 Dec, 15:40",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -18,7 +18,8 @@
   "13 Dec, 16:44: 1,185 → 1,186 (5 star +1)",
   "13 Dec, 19:00: found by public search: بو مانع, ابو خالد",
   "14 Dec, 06:24: 1,186 → 1,183 (5 star +2, 3 star −2, 2 star −1, 1 star −2)",
-  "14 Dec, 06:24: found by public search: Usama Sarwar, ابوطارق الريامي, Ali Anwer and 3 more"
+  "14 Dec, 06:24: found by public search: Usama Sarwar, ابوطارق الريامي, Ali Anwer and 3 more",
+  "14 Dec, 15:40: 1,183 → 1,184 (5 star +1)"
  ],
  "history": [
   {
@@ -65,6 +66,17 @@
     "3": 80,
     "4": 72,
     "5": 855
+   }
+  },
+  {
+   "at": "14 Dec, 15:40",
+   "total": 1184,
+   "stars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 856
    }
   }
  ],
@@ -439,165 +451,49 @@
   }
  },
  "owner": {
-  "at": "13 Dec, 15:40",
-  "total": 1186,
-  "stars": {
-   "1": 145,
-   "2": 34,
-   "3": 82,
-   "4": 72,
-   "5": 853
-  },
+  "at": "14 Dec, 16:10",
+  "total": 1184,
+  "stars": null,
   "newest": [
    {
+    "name": "mujahid malik",
+    "when": "17 hours ago"
+   },
+   {
+    "name": "Yousuf Lillo",
+    "when": "18 hours ago"
+   },
+   {
+    "name": "Khalid khalfan",
+    "when": "23 hours ago"
+   },
+   {
     "name": "samar kumar",
-    "stars": 5,
-    "when": "4 hours ago"
-   },
-   {
-    "name": "بن لتيم اليماحي",
-    "stars": 5,
-    "when": "19 hours ago"
-   },
-   {
-    "name": "Hazza",
-    "stars": 5,
-    "when": "19 hours ago"
-   },
-   {
-    "name": "Abdul Haleem",
-    "stars": 5,
     "when": "yesterday"
    },
    {
-    "name": "mohamed Al areefi",
-    "stars": 5,
+    "name": "بن لتيم اليماحي",
     "when": "2 days ago"
    },
    {
-    "name": "Ahmed Ewidah",
-    "stars": 5,
+    "name": "Hazza",
+    "when": "2 days ago"
+   },
+   {
+    "name": "Abdul Haleem",
+    "when": "2 days ago"
+   },
+   {
+    "name": "mohamed Al areefi",
     "when": "3 days ago"
    },
    {
-    "name": "Mohamed Alkhyeli",
-    "stars": 5,
-    "when": "3 days ago"
+    "name": "Ahmed Ewidah",
+    "when": "4 days ago"
    },
    {
     "name": "M7MD",
-    "stars": 5,
-    "when": "3 days ago"
-   },
-   {
-    "name": "ali hussain",
-    "stars": 5,
     "when": "4 days ago"
-   },
-   {
-    "name": "Haja Kuthbudeen",
-    "stars": 5,
-    "when": "4 days ago"
-   },
-   {
-    "name": "Hamad Eisa",
-    "stars": 5,
-    "when": "4 days ago"
-   },
-   {
-    "name": "Ahmed Alhmmadi",
-    "stars": 5,
-    "when": "4 days ago"
-   },
-   {
-    "name": "حمد مبارك",
-    "stars": 5,
-    "when": "4 days ago"
-   },
-   {
-    "name": "adel almarzouqi",
-    "stars": 5,
-    "when": "4 days ago"
-   },
-   {
-    "name": "Abdulmunem /Mohamad",
-    "stars": 5,
-    "when": "5 days ago"
-   },
-   {
-    "name": "Omair Almansoori",
-    "stars": 5,
-    "when": "5 days ago"
-   },
-   {
-    "name": "Fathima Gulale",
-    "stars": 5,
-    "when": "5 days ago"
-   },
-   {
-    "name": "Mumtaz Malik",
-    "stars": 5,
-    "when": "5 days ago"
-   },
-   {
-    "name": "Uae Sayt",
-    "stars": 5,
-    "when": "6 days ago"
-   },
-   {
-    "name": "عبدالله المنصوري",
-    "stars": 5,
-    "when": "6 days ago"
-   },
-   {
-    "name": "محمد اليماحي",
-    "stars": 5,
-    "when": "6 days ago"
-   },
-   {
-    "name": "ALI ALHATTALI",
-    "stars": 5,
-    "when": "6 days ago"
-   },
-   {
-    "name": "Abdulla ALHattali",
-    "stars": 5,
-    "when": "6 days ago"
-   },
-   {
-    "name": "Shakeeb Kld",
-    "stars": 5,
-    "when": "6 days ago"
-   },
-   {
-    "name": "ahmed Alhamadi",
-    "stars": 5,
-    "when": "6 days ago"
-   },
-   {
-    "name": "You Suf",
-    "stars": 5,
-    "when": "6 days ago"
-   },
-   {
-    "name": "Aamer Alamri",
-    "stars": 5,
-    "when": "7 days ago"
-   },
-   {
-    "name": "Abdurahman Abdurahman",
-    "stars": 5,
-    "when": "7 days ago"
-   },
-   {
-    "name": "Mohsin Raza",
-    "stars": 5,
-    "when": "7 days ago"
-   },
-   {
-    "name": "Anas Haija",
-    "stars": 5,
-    "when": "7 days ago"
    }
   ]
  },

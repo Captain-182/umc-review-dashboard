@@ -50,7 +50,7 @@ function render(state) {
   const showing = pick((v) => v.status === 'showing');
   const gone = pick((v) => v.status === 'gone');
   const hidden = pick((v) => v.status === 'hidden');
-  const fresh = ((state.owner && state.owner.newest) || []).map((x) => `\u2068${x.name}\u2069 (${x.stars}★, ${x.when})`);
+  const fresh = ((state.owner && state.owner.newest) || []).map((x) => `\u2068${x.name}\u2069 (${x.stars ? x.stars + '★, ' : ''}${x.when})`);
   const au = state.audit;
   const ow = state.owner;
   const sum = Object.values(stars).reduce((a, b) => a + b, 0);
@@ -108,7 +108,7 @@ details summary{cursor:pointer;color:#2b3a86;font-weight:600;margin-top:2px}
 <div class="kpis">
 ${kpi('Total on Google', num(total), `Public count, read from <a href="${URL}" target="_blank" rel="noopener">Google Maps</a>`)}
 ${kpi('Average rating', average.toFixed(2), `Google shows ${average.toFixed(1)}`)}
-${ow ? kpi('Your owner list', num(ow.total), `${num(ow.stars['5'])} five-star, read ${esc(ow.at)}${gap ? `. ${num(Math.abs(gap))} ${gap > 0 ? 'more' : 'fewer'} than the public count` : ''}`) : ''}
+${ow ? kpi('Your owner list', num(ow.total), `${ow.stars ? num(ow.stars['5']) + ' five-star, ' : ''}read ${esc(ow.at)}${gap ? `. ${num(Math.abs(gap))} ${gap > 0 ? 'more' : 'fewer'} than the public count` : ''}`) : ''}
 ${au ? kpi('Found by wording', `${num(au.found)} of ${num(au.searchable)}`, `${num(au.notFound)} not found (${esc(au.at)})`) : ''}
 </div>
 <div class="grid">
