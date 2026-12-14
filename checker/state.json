@@ -1,13 +1,13 @@
 {
- "total": 1186,
+ "total": 1183,
  "stars": {
-  "1": 145,
-  "2": 34,
-  "3": 82,
+  "1": 143,
+  "2": 33,
+  "3": 80,
   "4": 72,
-  "5": 853
+  "5": 855
  },
- "lastCheck": "13 Dec, 21:01",
+ "lastCheck": "14 Dec, 06:24",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -16,7 +16,9 @@
   "13 Dec, 15:50: found by public search: Obaid Alzaabi, Kazi Masum, Mohammad Almzrouei and 6 more",
   "13 Dec, 16:20: public search audit of all reviews with wording: 787 of 833 found, 46 not found",
   "13 Dec, 16:44: 1,185 → 1,186 (5 star +1)",
-  "13 Dec, 19:00: found by public search: بو مانع, ابو خالد"
+  "13 Dec, 19:00: found by public search: بو مانع, ابو خالد",
+  "14 Dec, 06:24: 1,186 → 1,183 (5 star +2, 3 star −2, 2 star −1, 1 star −2)",
+  "14 Dec, 06:24: found by public search: Usama Sarwar, ابوطارق الريامي, Ali Anwer and 3 more"
  ],
  "history": [
   {
@@ -52,6 +54,17 @@
     "3": 82,
     "4": 72,
     "5": 853
+   }
+  },
+  {
+   "at": "14 Dec, 06:24",
+   "total": 1183,
+   "stars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 855
    }
   }
  ],
@@ -333,16 +346,16 @@
    "since": "13 Dec, 16:20"
   },
   "Usama Sarwar": {
-   "status": "hidden",
-   "since": "13 Dec, 16:20"
+   "status": "showing",
+   "since": "14 Dec, 06:24"
   },
   "ابوطارق الريامي": {
-   "status": "hidden",
-   "since": "13 Dec, 16:20"
+   "status": "showing",
+   "since": "14 Dec, 06:24"
   },
   "Ali Anwer": {
-   "status": "hidden",
-   "since": "13 Dec, 16:20"
+   "status": "showing",
+   "since": "14 Dec, 06:24"
   },
   "Ranaali alirana": {
    "status": "hidden",
@@ -357,8 +370,8 @@
    "since": "13 Dec, 16:20"
   },
   "عبد الله اليعقوبي": {
-   "status": "hidden",
-   "since": "13 Dec, 16:20"
+   "status": "showing",
+   "since": "14 Dec, 06:24"
   },
   "Melville AS": {
    "status": "hidden",
@@ -373,12 +386,12 @@
    "since": "13 Dec, 16:20"
   },
   "Waleed AlShamsi": {
-   "status": "hidden",
-   "since": "13 Dec, 16:20"
+   "status": "showing",
+   "since": "14 Dec, 06:24"
   },
   "Ahmad Tayel": {
-   "status": "hidden",
-   "since": "13 Dec, 16:20"
+   "status": "showing",
+   "since": "14 Dec, 06:24"
   },
   "Muhammad Ajmal Siddiqui": {
    "status": "hidden",
@@ -588,9 +601,9 @@
    }
   ]
  },
- "watchCursor": 64,
- "watchAt": "2026-12-13T15:15:05.259Z",
- "watchAtText": "13 Dec, 19:00",
+ "watchCursor": 33,
+ "watchAt": "2026-12-14T02:38:29.663Z",
+ "watchAtText": "14 Dec, 06:24",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
