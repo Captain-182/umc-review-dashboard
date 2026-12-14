@@ -2,9 +2,9 @@ name: Check review totals
 on:
   schedule:
     # Times are UTC. Abu Dhabi is UTC+4: 08:00 to 21:00, Saturday to Thursday.
-    # GitHub often skips or delays scheduled runs, so these only start the
+    # GitHub often skips or delays scheduled runs (it skipped a whole morning on 14 Dec), so four tries an hour only start the
     # checker. Once running, it keeps itself going (see the loop below).
-    - cron: '7,37 4-16 * * 0-4,6'
+    - cron: '2,17,32,47 4-16 * * 0-4,6'
   workflow_dispatch:
   push:
     paths: ['.github/workflows/check.yml', 'checker/check.js']
