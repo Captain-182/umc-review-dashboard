@@ -43,7 +43,7 @@ async function readListing(afterRead) {
   }
 }
 
-function render(state) {
+function render(state, rep) {
   const { total, stars } = state;
   const entries = Object.entries(state.watch || {});
   const pick = (f) => entries.filter(([, v]) => f(v)).map(([n]) => n);
@@ -57,7 +57,7 @@ function render(state) {
   const average = ['1', '2', '3', '4', '5'].reduce((a, k) => a + k * stars[k], 0) / sum;
   const bars = ['5', '4', '3', '2', '1'].map((k) =>
     `<div class="bar"><span>${k} star</span><i><u style="width:${(stars[k] / sum * 100).toFixed(1)}%"></u></i><em>${num(stars[k])}</em></div>`).join('');
-  const changes = state.events.slice(-12).reverse().map((e) => `<li dir="auto">${esc(e)}</li>`).join('') || '<li>No change seen yet</li>';
+  const changes = state.events.filter((e) => e.includes('→')).slice(-12).reverse().map((e) => `<li dir="auto">${esc(e)}</li>`).join('') || '<li>No change seen yet</li>';
   const history = state.history.slice(-14).reverse().map((h) => `<tr><td>${esc(h.at)}</td><td>${num(h.total)}</td>${
     ['5', '4', '3', '2', '1'].map((k) => `<td>${h.stars ? num(h.stars[k]) : '–'}</td>`).join('')}</tr>`).join('');
   const chips = (names) => `<ul class="chips">${names.map((n) => `<li dir="auto">${esc(n)}</li>`).join('') || '<li class="none">None</li>'}</ul>`;
@@ -100,21 +100,42 @@ table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:6px 0;bo
 td:first-child,th:first-child{text-align:left}
 .note{background:#fff;border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:14px;color:#3a4256;border-left:5px solid #9aa3b5}
 details summary{cursor:pointer;color:#2b3a86;font-weight:600;margin-top:2px}
+.col{display:grid;gap:16px;align-content:start}
+.how ul{margin:6px 0 0;padding-left:20px;list-style:disc} .how li{padding:2px 0}
+.rep .big{font-size:28px;font-weight:700} .rep li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eceef2}
+.ok{color:#1e8a52;font-weight:600} .wait{color:#8a6a12;font-weight:600} .rep .small{font-size:13px;margin:12px 0 0}
+details.admin{background:#fff;border-radius:10px;padding:12px 18px;margin-top:16px;border-left:5px solid #9aa3b5}
+details.admin>summary{margin:0} .rep h2 b{font-size:22px;text-align:right}
+details.admin .grid{margin-top:14px}
 </style></head><body><main>
 <div class="top"><div><h1>Umar Mushtaq Auto Repairs: Google reviews</h1>
-<p><a href="${URL}" target="_blank" rel="noopener">Open the listing on Google Maps</a> to see the reviews yourself.</p>
-<p id="last">Last checked ${esc(state.lastCheck)} (Abu Dhabi time). Checked automatically about every 15 minutes, Saturday to Thursday, 8:00 to 21:00.</p></div>
+<p><a href="${URL}" target="_blank" rel="noopener">Open our listing on Google Maps</a> to see the reviews yourself.</p>
+<p id="last">Last checked ${esc(state.lastCheck)} (Abu Dhabi time). Checked automatically about every 15 minutes while the workshop is open (Saturday to Thursday, 8:00 to 21:00), and every hour at other times.</p></div>
 </div>
 <div class="kpis">
-${kpi('Total on Google', num(total), `Public count, read from <a href="${URL}" target="_blank" rel="noopener">Google Maps</a>`)}
-${kpi('Average rating', average.toFixed(2), `Google shows ${average.toFixed(1)}`)}
-${ow ? kpi('Your owner list', num(ow.total), `${ow.stars ? num(ow.stars['5']) + ' five-star, ' : ''}read ${esc(ow.at)}${gap ? `. ${num(Math.abs(gap))} ${gap > 0 ? 'more' : 'fewer'} than the public count` : ''}`) : ''}
-${au ? kpi('Found by wording', `${num(au.found)} of ${num(au.searchable)}`, `${num(au.notFound)} not found (${esc(au.at)})`) : ''}
+${kpi('Total on Google', num(total), `Reviews on our <a href="${URL}" target="_blank" rel="noopener">Google Maps page</a>`)}
+${kpi('Average rating', average.toFixed(2), `Google shows ${average.toFixed(1)} out of 5`)}
+${rep ? kpi('Unfair reviews removed', `${rep.removed} of ${rep.sent}`, `Reported by us, removed by Google`) : ''}
 </div>
+<section class="note how"><strong>How to read this page</strong><ul>
+<li><b>Total on Google:</b> how many reviews customers can see on our Google Maps page.</li>
+<li><b>Average rating:</b> our stars out of 5. It moves a little each time a review is added or removed.</li>
+<li><b>Stars:</b> how many reviews we have at each star level.</li>
+<li><b>Reviews we reported:</b> unfair reviews we asked Google to remove, and what Google decided.</li>
+<li><b>Count over time</b> and <b>Changes seen:</b> when the numbers went up or down.</li>
+</ul></section>
 <div class="grid">
+<div class="col">
 <section class="live"><h2>Stars</h2>${bars}</section>
+${rep ? `<section class="new rep"><h2>Reviews we reported<b>${rep.removed} of ${rep.sent} removed</b></h2><p>On ${esc(rep.sentAt)} we reported ${rep.sent} low-star reviews that looked unfair (no real experience, or no details). Google checks each report and can take up to 3 days. Last update: ${esc(rep.at)}.</p><ul class="list">${rep.items.map((x) => `<li><span>${x.stars}★ review</span>${x.removed ? '<span class="ok">Removed by Google</span>' : '<span class="wait">Still showing</span>'}</li>`).join('')}</ul><p class="small">A removed review is good news: it stops pulling our average down. Google decides each case, so not every report is accepted.</p></section>` : ''}
+</div>
 <section><h2>Count over time</h2><table><tr><th>Time</th><th>Total</th><th>5★</th><th>4★</th><th>3★</th><th>2★</th><th>1★</th></tr>${history}</table></section>
 <section class="live"><h2>Changes seen</h2><ul class="list">${changes}</ul></section>
+</div>
+<details class="admin"><summary>Owner details (technical, can be ignored)</summary>
+<div class="kpis" style="margin-top:14px">
+${ow ? kpi('Your owner list', num(ow.total), `${ow.stars ? num(ow.stars['5']) + ' five-star, ' : ''}read ${esc(ow.at)}${gap ? `. ${num(Math.abs(gap))} ${gap > 0 ? 'more' : 'fewer'} than the public count` : ''}`) : ''}
+${au ? kpi('Found by wording', `${num(au.found)} of ${num(au.searchable)}`, `${num(au.notFound)} not found (${esc(au.at)})`) : ''}
 </div>
 ${ow ? `<div class="note">Your owner list holds ${num(ow.total)} reviews and Google's public count is ${num(total)}. Google's public count can lag, or leave out a review it is holding back; this page cannot see which one.${au ? ` ${num(au.searchable)} reviews have enough wording to look up by their own text, and ${num(au.found)} of those were found by a signed-out search. The other ${num(ow.total - au.searchable)} are star-only or too short to search.` : ''}</div>` : ''}
 <div class="grid">
@@ -123,6 +144,7 @@ ${panel('gone', 'Gone', `Showing earlier; not in the owner list under that name$
 ${panel('new', 'New', `Newest reviews in the owner list${ow ? ` (${ow.at})` : ''}.`, fresh)}
 </div>
 <section class="new"><h2>Showing publicly<b>${showing.length}</b></h2><p>Tracked reviews found by a signed-out search at the last look.</p><details><summary>Show the names</summary><div style="height:8px"></div>${chips(showing)}</details></section>
+</details>
 </main>
 </body></html>
 `;
@@ -189,7 +211,7 @@ function publish() {
   }
   Object.assign(state, { total, stars, lastCheck: at });
   if (!dryRun) git('pull', '--rebase', '--autostash', '--quiet');
-  fs.writeFileSync(path.join(SITE, 'index.html'), render(state));
+  fs.writeFileSync(path.join(SITE, 'index.html'), render(state, JSON.parse(fs.readFileSync(file('reported.json'), 'utf8'))));
   if (!dryRun) publish();
   fs.writeFileSync(file('state.json'), JSON.stringify(state, null, 1));
   log(`ok total=${total}${dryRun ? ' (not pushed)' : ''}`);

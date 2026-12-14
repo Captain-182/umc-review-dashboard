@@ -53,10 +53,10 @@ jobs:
               for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done
               gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
             fi
-            is_open || { echo "closed hours, stopping"; exit 0; }
             [ $(( $(date +%s) - start )) -lt $budget ] || break
-            sleep 900
-            is_open || { echo "closed hours, stopping"; exit 0; }
+            # Never stop at closing time: the next morning's scheduled start is the one GitHub skips.
+            # Check every 15 minutes while open, every hour otherwise.
+            if is_open; then sleep 900; else sleep 3600; fi
           done
 
           echo "time budget used, starting the next run"
