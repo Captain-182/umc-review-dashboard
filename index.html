@@ -39,22 +39,41 @@ details summary{cursor:pointer;color:#2b3a86;font-weight:600;margin-top:2px}
 details.admin{background:#fff;border-radius:10px;padding:12px 18px;margin-top:16px;border-left:5px solid #9aa3b5}
 details.admin>summary{margin:0} .rep h2 b{font-size:22px;text-align:right}
 details.admin .grid{margin-top:14px}
+.tabr{position:absolute;opacity:0;pointer-events:none}
+.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tabbar label{padding:10px 20px;border-radius:8px;background:#e1e4ed;color:#2b3a86;font-weight:600;cursor:pointer}
+#t1:checked~.tabbar label[for=t1],#t2:checked~.tabbar label[for=t2]{background:#2b3a86;color:#fff}
+#t1:focus-visible~.tabbar label[for=t1],#t2:focus-visible~.tabbar label[for=t2]{outline:3px solid #d08a12;outline-offset:2px}
+.pane{display:none} #t1:checked~#p1,#t2:checked~#p2{display:block}
+.nw{white-space:nowrap;padding-left:10px}.bad{color:#c0392b;font-weight:600} .big{font-size:24px;font-weight:700}
+@media(max-width:600px){.bf{display:none} .chart text{font-size:21px} table.mv td:nth-child(2){padding-left:6px} .tabbar label{flex:1;text-align:center}} .kpi strong.ok,.kpi strong.bad{font-weight:700}
+table.mv td:nth-child(2){text-align:left;padding-left:12px} table.mv th:nth-child(2){text-align:left;padding-left:12px}
+.chart{width:100%;height:auto;display:block} .chart line{stroke:#e3e6ed} .chart text{fill:#5a6275;font-size:12px}
+.chart path{fill:none;stroke:#2b3a86;stroke-width:2.5;stroke-linejoin:round} .chart circle{fill:#2b3a86} .chart circle.mk{fill:none;stroke:#1e8a52;stroke-width:2.5}
+.ring{display:inline-block;width:12px;height:12px;border:2.5px solid #1e8a52;border-radius:50%;vertical-align:-2px}
+section .small{font-size:13px;margin:10px 0 0}
 </style></head><body><main>
 <div class="top"><div><h1>Umar Mushtaq Auto Repairs: Google reviews</h1>
 <p><a href="https://www.google.com/maps/place/Workshop+Umar+Mushtaq+Auto+Repairs+LLC/@24.378834,54.5142621,17z/data=!4m8!3m7!1s0x3e5e41292df09ee3:0xa0fa4c15565ad37a!8m2!3d24.378834!4d54.5142621!9m1!1b1!16s%2Fg%2F11b8_x9kn6?hl=en" target="_blank" rel="noopener">Open our listing on Google Maps</a> to see the reviews yourself.</p>
-<p id="last">Last checked 14 Dec, 18:53 (Abu Dhabi time). Checked automatically about every 15 minutes while the workshop is open (Saturday to Thursday, 8:00 to 21:00), and every hour at other times.</p></div>
+<p id="last">Last checked 14 Dec, 19:22 (Abu Dhabi time). Checked automatically about every 15 minutes while the workshop is open (Saturday to Thursday, 8:00 to 21:00), and every hour at other times.</p></div>
 </div>
 <div class="kpis">
 <div class="kpi"><span>Total on Google</span><strong>1,187</strong><small>Reviews on our <a href="https://www.google.com/maps/place/Workshop+Umar+Mushtaq+Auto+Repairs+LLC/@24.378834,54.5142621,17z/data=!4m8!3m7!1s0x3e5e41292df09ee3:0xa0fa4c15565ad37a!8m2!3d24.378834!4d54.5142621!9m1!1b1!16s%2Fg%2F11b8_x9kn6?hl=en" target="_blank" rel="noopener">Google Maps page</a></small></div>
 <div class="kpi"><span>Average rating</span><strong>4.24</strong><small>Google shows 4.2 out of 5</small></div>
 <div class="kpi"><span>Unfair reviews removed</span><strong>4 of 6</strong><small>Reported by us, removed by Google</small></div>
 </div>
+<div class="tabs">
+<input class="tabr" type="radio" name="tab" id="t1" checked aria-label="Overview">
+<input class="tabr" type="radio" name="tab" id="t2" aria-label="Rating history">
+<div class="tabbar"><label for="t1">Overview</label><label for="t2">Rating history</label></div>
+<div class="pane" id="p1">
 <section class="note how"><strong>How to read this page</strong><ul>
 <li><b>Total on Google:</b> how many reviews customers can see on our Google Maps page.</li>
 <li><b>Average rating:</b> our stars out of 5. It moves a little each time a review is added or removed.</li>
 <li><b>Stars:</b> how many reviews we have at each star level.</li>
 <li><b>Reviews we reported:</b> unfair reviews we asked Google to remove, and what Google decided.</li>
 <li><b>Count over time</b> and <b>Changes seen:</b> when the numbers went up or down.</li>
+<li><b>Rating history tab:</b> how each added or removed review moved our average.</li>
 </ul></section>
 <div class="grid">
 <div class="col">
@@ -77,5 +96,21 @@ details.admin .grid{margin-top:14px}
 </div>
 <section class="new"><h2>Showing publicly<b>42</b></h2><p>Tracked reviews found by a signed-out search at the last look.</p><details><summary>Show the names</summary><div style="height:8px"></div><ul class="chips"><li dir="auto">ahmed Alhamadi</li><li dir="auto">You Suf</li><li dir="auto">Aamer Alamri</li><li dir="auto">عبدالله المنصوري</li><li dir="auto">محمد اليماحي</li><li dir="auto">ALI ALHATTALI</li><li dir="auto">Abdulla ALHattali</li><li dir="auto">Shakeeb Kld</li><li dir="auto">Jabir Al Yassi</li><li dir="auto">Yaseen Moussalli</li><li dir="auto">M. R Mr</li><li dir="auto">Muhammad Ramzan</li><li dir="auto">osama Almaisary</li><li dir="auto">Usman Shahzad</li><li dir="auto">Omair Almansoori</li><li dir="auto">Fathima Gulale</li><li dir="auto">Mumtaz Malik</li><li dir="auto">Uae Sayt</li><li dir="auto">Abdulmunem /Mohamad</li><li dir="auto">RUTWA TOURISM ACCTS</li><li dir="auto">Ahmed Ewidah</li><li dir="auto">M7MD</li><li dir="auto">ali hussain</li><li dir="auto">Hamad Eisa</li><li dir="auto">Ahmed Alhmmadi</li><li dir="auto">Obaid Alzaabi</li><li dir="auto">Kazi Masum</li><li dir="auto">Mohammad Almzrouei</li><li dir="auto">Saif Almazrouei</li><li dir="auto">Hashel Alsereidi</li><li dir="auto">Ahmed Bakry</li><li dir="auto">salem almur</li><li dir="auto">Hikmat Khan</li><li dir="auto">Agha Hamza</li><li dir="auto">بو مانع</li><li dir="auto">ابو خالد</li><li dir="auto">Usama Sarwar</li><li dir="auto">ابوطارق الريامي</li><li dir="auto">Ali Anwer</li><li dir="auto">عبد الله اليعقوبي</li><li dir="auto">Waleed AlShamsi</li><li dir="auto">Ahmad Tayel</li></ul></details></section>
 </details>
+</div>
+<div class="pane" id="p2">
+<div class="kpis">
+<div class="kpi"><span>Change since 13 Dec</span><strong class="ok">+0.013</strong><small>4.226 → 4.239 (+6 five-star, −2 three-star, −1 two-star, −2 one-star)</small></div>
+<div class="kpi"><span>Biggest single move</span><strong class="ok">+0.011</strong><small>14 Dec, 06:24: +2 five-star, −2 three-star, −1 two-star, −2 one-star</small></div>
+<div class="kpi"><span>Reviews with 4 or 5 stars</span><strong class="">78.4%</strong><small>78.0% on 13 Dec</small></div>
+</div>
+<div class="grid">
+<section class="live" style="grid-column:1/-1"><h2>Average rating over time</h2><p>Each dot is a check where the star counts changed (or the first check of a day). The line is zoomed in, so small moves look big: the whole scale is only 0.03 of a star.</p><svg class="chart" viewBox="0 0 640 230" role="img" aria-label="Average rating over time, from 4.226 to 4.239"><line x1="46" x2="622" y1="196.0" y2="196.0"/><text x="40" y="200.0" text-anchor="end">4.22</text><line x1="46" x2="622" y1="136.0" y2="136.0"/><text x="40" y="140.0" text-anchor="end">4.23</text><line x1="46" x2="622" y1="76.0" y2="76.0"/><text x="40" y="80.0" text-anchor="end">4.24</text><line x1="46" x2="622" y1="16.0" y2="16.0"/><text x="40" y="20.0" text-anchor="end">4.25</text><path d="M46.0,160.2L161.2,95.9L276.4,92.0L391.6,88.2L506.8,84.3L622.0,80.4"/><circle cx="46.0" cy="160.2" r="3.5"/><circle cx="161.2" cy="95.9" r="3.5"/><circle class="mk" cx="161.2" cy="95.9" r="9"/><circle cx="276.4" cy="92.0" r="3.5"/><circle cx="391.6" cy="88.2" r="3.5"/><circle cx="506.8" cy="84.3" r="3.5"/><circle cx="622.0" cy="80.4" r="3.5"/><text x="46" y="222">13 Dec, 16:44</text><text x="622" y="222" text-anchor="end">14 Dec, 18:07</text></svg><p class="small"><span class="ring"></span> 14 Dec, 06:24: Google removed the reviews we reported (5 low-star reviews disappeared in all, 4 of them ones we reported)</p></section>
+<section style="grid-column:1/-1"><h2>What moved the rating</h2><p>Every change in the star counts, newest first. A review added or removed changes the average a little; the last column is that change.</p><table class="mv"><tr><th>Seen at</th><th>What changed</th><th>Average</th><th>Effect</th></tr><tr><td>14 Dec, 18:07</td><td>+1 five-star</td><td><span class="bf">4.239 → </span>4.239</td><td class="ok nw">+0.001</td></tr><tr><td>14 Dec, 17:07</td><td>+1 five-star</td><td><span class="bf">4.238 → </span>4.239</td><td class="ok nw">+0.001</td></tr><tr><td>14 Dec, 16:22</td><td>+1 five-star</td><td><span class="bf">4.237 → </span>4.238</td><td class="ok nw">+0.001</td></tr><tr><td>14 Dec, 15:37</td><td>+1 five-star</td><td><span class="bf">4.237 → </span>4.237</td><td class="ok nw">+0.001</td></tr><tr><td>14 Dec, 06:24</td><td>+2 five-star, −2 three-star, −1 two-star, −2 one-star<br><small class="ok">Google removed the reviews we reported (5 low-star reviews disappeared in all, 4 of them ones we reported)</small></td><td><span class="bf">4.226 → </span>4.237</td><td class="ok nw">+0.011</td></tr></table></section>
+<section class="new"><h2>What the removals did</h2><p>Google removed 4 of the reviews we reported (1★, 2★, 3★, 3★). If they were still counted, our average would be 4.233 instead of 4.239.</p><div class="big ok">+0.007 on the average</div><p class="small">Worked out from the star levels of the reviews we reported, assuming nothing else changed.</p></section>
+<section class="live"><h2>What one review does</h2><p>At today's numbers (1,187 reviews, average 4.239).</p><table class="mv"><tr><td>A new 5★ review</td><td class="ok nw">+0.0006</td></tr><tr><td>A new 4★ review</td><td class="bad nw">−0.0002</td></tr><tr><td>A new 1★ review</td><td class="bad nw">−0.0027</td></tr><tr><td>Google removes one 1★ review</td><td class="ok nw">+0.0027</td></tr><tr><td>Google removes one 3★ review</td><td class="ok nw">+0.0010</td></tr></table>
+<p style="margin-top:14px">How many more 5★ reviews, with no new low ones, to move the number Google shows (this assumes Google rounds 4.25 up to 4.3, which we have not confirmed):</p><table class="mv"><tr><td>Google would show 4.3</td><td>about 17 more 5★ reviews</td></tr><tr><td>Google would show 4.4</td><td>about 203 more 5★ reviews</td></tr><tr><td>Google would show 4.5</td><td>about 455 more 5★ reviews</td></tr></table></section>
+</div>
+</div>
+</div>
 </main>
 </body></html>
