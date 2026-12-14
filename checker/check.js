@@ -43,6 +43,81 @@ async function readListing(afterRead) {
   }
 }
 
+// The "Rating history" tab: how each change in the star counts moved the average.
+function historyTab(state, rep) {
+  const K = ['1', '2', '3', '4', '5'];
+  const NAME = { 1: 'one-star', 2: 'two-star', 3: 'three-star', 4: 'four-star', 5: 'five-star' };
+  const cnt = (s) => K.reduce((a, k) => a + (s[k] || 0), 0);
+  const avgOf = (s) => K.reduce((a, k) => a + k * (s[k] || 0), 0) / cnt(s);
+  const sgn = (x, d) => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(d);
+  const cls = (x) => (Math.abs(x) < 0.0005 ? '' : x > 0 ? 'ok' : 'bad');
+  const pts = state.history.filter((h) => h.stars && cnt(h.stars) > 0);
+  if (pts.length < 2) return '<section><h2>Rating history</h2><p>The history appears after two readings with star counts.</p></section>';
+  const marks = (rep && rep.marks) || [];
+  const first = pts[0];
+  const nowS = state.stars, n = cnt(nowS);
+  const S = K.reduce((a, k) => a + k * nowS[k], 0);
+  const avgNow = S / n, avgFirst = avgOf(first.stars);
+
+  const moves = [];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    const changed = ['5', '4', '3', '2', '1'].filter((k) => b.stars[k] !== a.stars[k]);
+    if (!changed.length) continue;
+    moves.push({
+      at: b.at, net: cnt(b.stars) - cnt(a.stars), before: avgOf(a.stars), after: avgOf(b.stars),
+      parts: changed.map((k) => `${b.stars[k] > a.stars[k] ? '+' : '−'}${Math.abs(b.stars[k] - a.stars[k])} ${NAME[k]}`).join(', '),
+    });
+  }
+  const big = moves.reduce((m, x) => (!m || Math.abs(x.after - x.before) > Math.abs(m.after - m.before) ? x : m), null);
+  const share = (s) => ((s['4'] + s['5']) / cnt(s) * 100).toFixed(1);
+  const kpi = (label, value, sub, c) => `<div class="kpi"><span>${label}</span><strong class="${c || ''}">${value}</strong><small>${sub}</small></div>`;
+  const netDelta = K.map((k) => ({ k, d: nowS[k] - first.stars[k] })).filter((x) => x.d).reverse()
+    .map((x) => `${x.d > 0 ? '+' : '−'}${Math.abs(x.d)} ${NAME[x.k]}`).join(', ') || 'no change in stars';
+
+  // Line chart of the average (last 40 readings). Drawn as plain SVG: this page runs no scripts.
+  const cp = pts.slice(-40), vals = cp.map((p) => avgOf(p.stars));
+  const lo = Math.floor((Math.min(...vals) - 0.003) * 100) / 100, hi = Math.ceil((Math.max(...vals) + 0.003) * 100) / 100;
+  const W = 640, H = 230, L = 46, R = 18, T = 16, B = 34;
+  const X = (i) => L + (cp.length === 1 ? 0 : i * (W - L - R) / (cp.length - 1));
+  const Y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  const grid = [0, 1, 2, 3].map((i) => { const v = lo + (hi - lo) * i / 3; return `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${L - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${v.toFixed(2)}</text>`; }).join('');
+  const line = cp.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(vals[i]).toFixed(1)}`).join('');
+  const dots = cp.map((p, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(vals[i]).toFixed(1)}" r="3.5"/>${marks.some((m) => m.at === p.at) ? `<circle class="mk" cx="${X(i).toFixed(1)}" cy="${Y(vals[i]).toFixed(1)}" r="9"/>` : ''}`).join('');
+  const chart = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average rating over time, from ${vals[0].toFixed(3)} to ${vals[vals.length - 1].toFixed(3)}">${grid}<path d="${line}"/>${dots}<text x="${L}" y="${H - 8}">${esc(cp[0].at)}</text><text x="${W - R}" y="${H - 8}" text-anchor="end">${esc(cp[cp.length - 1].at)}</text></svg>`;
+  const legend = marks.length ? `<p class="small"><span class="ring"></span> ${marks.map((m) => `${esc(m.at)}: ${esc(m.text)}`).join('. ')}</p>` : '';
+
+  const rows = moves.slice(-30).reverse().map((m) => {
+    const d = m.after - m.before, mk = marks.find((x) => x.at === m.at);
+    return `<tr><td>${esc(m.at)}</td><td>${esc(m.parts)}${mk ? `<br><small class="ok">${esc(mk.text)}</small>` : ''}</td><td><span class="bf">${m.before.toFixed(3)} → </span>${m.after.toFixed(3)}</td><td class="${cls(d)} nw">${sgn(d, 3)}</td></tr>`;
+  }).join('') || '<tr><td colspan="4">No change in the star counts yet.</td></tr>';
+
+  // What the reviews we reported (and Google removed) did to the average.
+  const gone = ((rep && rep.items) || []).filter((x) => x.removed).map((x) => x.stars);
+  const without = gone.length ? (S + gone.reduce((a, b) => a + b, 0)) / (n + gone.length) : null;
+  const repCard = gone.length ? `<section class="new"><h2>What the removals did</h2><p>Google removed ${gone.length} of the reviews we reported (${gone.map((s) => s + '★').join(', ')}). If they were still counted, our average would be ${without.toFixed(3)} instead of ${avgNow.toFixed(3)}.</p><div class="big ok">${sgn(avgNow - without, 3)} on the average</div><p class="small">Worked out from the star levels of the reviews we reported, assuming nothing else changed.</p></section>` : '';
+
+  // What a single review does at today's numbers, and how far the next half-point is.
+  const eff = (d, m) => (S + d) / (n + m) - avgNow;
+  const one = [['A new 5★ review', eff(5, 1)], ['A new 4★ review', eff(4, 1)], ['A new 1★ review', eff(1, 1)], ['Google removes one 1★ review', eff(-1, -1)], ['Google removes one 3★ review', eff(-3, -1)]]
+    .map(([t, d]) => `<tr><td>${t}</td><td class="${d > 0 ? 'ok' : 'bad'} nw">${sgn(d, 4)}</td></tr>`).join('');
+  const goals = [[4.25, '4.3'], [4.35, '4.4'], [4.45, '4.5']].filter(([t]) => avgNow < t)
+    .map(([t, label]) => `<tr><td>Google would show ${label}</td><td>about ${num(Math.ceil((t * n - S) / (5 - t)))} more 5★ reviews</td></tr>`).join('');
+
+  return `<div class="kpis">
+${kpi('Change since ' + esc(first.at.split(',')[0]), sgn(avgNow - avgFirst, 3), `${avgFirst.toFixed(3)} → ${avgNow.toFixed(3)} (${esc(netDelta)})`, cls(avgNow - avgFirst))}
+${big ? kpi('Biggest single move', sgn(big.after - big.before, 3), `${esc(big.at)}: ${esc(big.parts)}`, cls(big.after - big.before)) : ''}
+${kpi('Reviews with 4 or 5 stars', share(nowS) + '%', `${share(first.stars)}% on ${esc(first.at.split(',')[0])}`)}
+</div>
+<div class="grid">
+<section class="live" style="grid-column:1/-1"><h2>Average rating over time</h2><p>Each dot is a check where the star counts changed (or the first check of a day). The line is zoomed in, so small moves look big: the whole scale is only ${(hi - lo).toFixed(2)} of a star.</p>${chart}${legend}</section>
+<section style="grid-column:1/-1"><h2>What moved the rating</h2><p>Every change in the star counts, newest first. A review added or removed changes the average a little; the last column is that change.</p><table class="mv"><tr><th>Seen at</th><th>What changed</th><th>Average</th><th>Effect</th></tr>${rows}</table></section>
+${repCard}
+<section class="live"><h2>What one review does</h2><p>At today's numbers (${num(n)} reviews, average ${avgNow.toFixed(3)}).</p><table class="mv">${one}</table>
+${goals ? `<p style="margin-top:14px">How many more 5★ reviews, with no new low ones, to move the number Google shows (this assumes Google rounds 4.25 up to 4.3, which we have not confirmed):</p><table class="mv">${goals}</table>` : ''}</section>
+</div>`;
+}
+
 function render(state, rep) {
   const { total, stars } = state;
   const entries = Object.entries(state.watch || {});
@@ -107,6 +182,19 @@ details summary{cursor:pointer;color:#2b3a86;font-weight:600;margin-top:2px}
 details.admin{background:#fff;border-radius:10px;padding:12px 18px;margin-top:16px;border-left:5px solid #9aa3b5}
 details.admin>summary{margin:0} .rep h2 b{font-size:22px;text-align:right}
 details.admin .grid{margin-top:14px}
+.tabr{position:absolute;opacity:0;pointer-events:none}
+.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tabbar label{padding:10px 20px;border-radius:8px;background:#e1e4ed;color:#2b3a86;font-weight:600;cursor:pointer}
+#t1:checked~.tabbar label[for=t1],#t2:checked~.tabbar label[for=t2]{background:#2b3a86;color:#fff}
+#t1:focus-visible~.tabbar label[for=t1],#t2:focus-visible~.tabbar label[for=t2]{outline:3px solid #d08a12;outline-offset:2px}
+.pane{display:none} #t1:checked~#p1,#t2:checked~#p2{display:block}
+.nw{white-space:nowrap;padding-left:10px}.bad{color:#c0392b;font-weight:600} .big{font-size:24px;font-weight:700}
+@media(max-width:600px){.bf{display:none} .chart text{font-size:21px} table.mv td:nth-child(2){padding-left:6px} .tabbar label{flex:1;text-align:center}} .kpi strong.ok,.kpi strong.bad{font-weight:700}
+table.mv td:nth-child(2){text-align:left;padding-left:12px} table.mv th:nth-child(2){text-align:left;padding-left:12px}
+.chart{width:100%;height:auto;display:block} .chart line{stroke:#e3e6ed} .chart text{fill:#5a6275;font-size:12px}
+.chart path{fill:none;stroke:#2b3a86;stroke-width:2.5;stroke-linejoin:round} .chart circle{fill:#2b3a86} .chart circle.mk{fill:none;stroke:#1e8a52;stroke-width:2.5}
+.ring{display:inline-block;width:12px;height:12px;border:2.5px solid #1e8a52;border-radius:50%;vertical-align:-2px}
+section .small{font-size:13px;margin:10px 0 0}
 </style></head><body><main>
 <div class="top"><div><h1>Umar Mushtaq Auto Repairs: Google reviews</h1>
 <p><a href="${URL}" target="_blank" rel="noopener">Open our listing on Google Maps</a> to see the reviews yourself.</p>
@@ -117,12 +205,18 @@ ${kpi('Total on Google', num(total), `Reviews on our <a href="${URL}" target="_b
 ${kpi('Average rating', average.toFixed(2), `Google shows ${average.toFixed(1)} out of 5`)}
 ${rep ? kpi('Unfair reviews removed', `${rep.removed} of ${rep.sent}`, `Reported by us, removed by Google`) : ''}
 </div>
+<div class="tabs">
+<input class="tabr" type="radio" name="tab" id="t1" checked aria-label="Overview">
+<input class="tabr" type="radio" name="tab" id="t2" aria-label="Rating history">
+<div class="tabbar"><label for="t1">Overview</label><label for="t2">Rating history</label></div>
+<div class="pane" id="p1">
 <section class="note how"><strong>How to read this page</strong><ul>
 <li><b>Total on Google:</b> how many reviews customers can see on our Google Maps page.</li>
 <li><b>Average rating:</b> our stars out of 5. It moves a little each time a review is added or removed.</li>
 <li><b>Stars:</b> how many reviews we have at each star level.</li>
 <li><b>Reviews we reported:</b> unfair reviews we asked Google to remove, and what Google decided.</li>
 <li><b>Count over time</b> and <b>Changes seen:</b> when the numbers went up or down.</li>
+<li><b>Rating history tab:</b> how each added or removed review moved our average.</li>
 </ul></section>
 <div class="grid">
 <div class="col">
@@ -145,6 +239,11 @@ ${panel('new', 'New', `Newest reviews in the owner list${ow ? ` (${ow.at})` : ''
 </div>
 <section class="new"><h2>Showing publicly<b>${showing.length}</b></h2><p>Tracked reviews found by a signed-out search at the last look.</p><details><summary>Show the names</summary><div style="height:8px"></div>${chips(showing)}</details></section>
 </details>
+</div>
+<div class="pane" id="p2">
+${historyTab(state, rep)}
+</div>
+</div>
 </main>
 </body></html>
 `;
