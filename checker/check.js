@@ -44,6 +44,14 @@ async function readListing(afterRead) {
 }
 
 // The "Rating history" tab: how each change in the star counts moved the average.
+// Reviews that were found by public search and are not any more, while the owner list still has them.
+function hiddenItems(state, rep) {
+  const hand = (rep && rep.hid) || [];
+  const auto = Object.entries(state.watch || {}).filter(([n, v]) => v.status === 'hidden' && v.wasShowing && !hand.some((h) => h.name === n))
+    .map(([name, v]) => ({ name, showing: v.showingSince || 'earlier', missing: v.since, auto: true }));
+  return hand.concat(auto);
+}
+
 function historyTab(state, rep, goneNames) {
   const K = ['1', '2', '3', '4', '5'];
   const NAME = { 1: 'one-star', 2: 'two-star', 3: 'three-star', 4: 'four-star', 5: 'five-star' };
@@ -118,7 +126,9 @@ function historyTab(state, rep, goneNames) {
   const lostRows = named + unnamed || '<tr><td colspan="4">None seen yet.</td></tr>';
   const others = (goneNames || []).filter((n) => !listed.some((x) => x.name === n));
   const goneChips = others.length ? `<p class="small">Other tracked reviewers who are not in the owner list (${others.length}). We cannot tell when they left or what stars they gave, so they are not counted above:</p><ul class="chips">${others.map((n) => `<li dir="auto">${esc(n)}</li>`).join('')}</ul>` : '';
-  const alsoList = '';
+  const hid = hiddenItems(state, rep);
+  const hidRows = hid.map((x) => `<tr><td>${esc(x.showing)}</td><td>${esc(x.missing)}</td><td>${x.stars ? x.stars + '★' : '?'}</td><td dir="auto" style="text-align:left;white-space:normal;min-width:230px">${esc(x.name)}${x.note ? `<br><small class="muted">${esc(x.note)}</small>` : ''}</td><td>${x.inOwner === false ? 'No' : 'Yes'}</td></tr>`).join('');
+  const hidCard = `<section class="hidden" style="grid-column:1/-1"><h2>Reviews that went hidden<b>${hid.length}</b></h2><p>These were visible in a public, signed-out search and are not any more, yet they are still in the owner list and the public total did not drop. So Google is holding them back from the public page without deleting them. Reviews that are deleted are in the table above instead.</p>${hid.length ? `<table class="mv"><tr><th>Last seen public</th><th>First missing</th><th>Stars</th><th style="text-align:left">Reviewer</th><th>Still in owner list?</th></tr>${hidRows}</table>` : '<p class="small">None yet.</p>'}</section>`;
   const takenCard = `<section class="gone" style="grid-column:1/-1"><h2>Reviews that disappeared<b>${listed.length || lost.length}</b></h2><p>Every review we know left the page, not only the ones we reported. Google may have removed it, or the customer may have deleted it: this page cannot tell which. Names come from comparing the owner list on different days.</p><table class="mv"><tr><th>Seen</th><th>Stars</th><th style="text-align:left">Reviewer</th><th>We reported it?</th></tr>${lostRows}</table>${goneChips}</section>`;
 
   return `<div class="kpis">
@@ -130,6 +140,7 @@ ${kpi('Reviews with 4 or 5 stars', share(nowS) + '%', `${share(first.stars)}% on
 <section class="live" style="grid-column:1/-1"><h2>Average rating over time</h2><p>Each dot is a check where the star counts changed (or the first check of a day). The line is zoomed in, so small moves look big: the whole scale is only ${(hi - lo).toFixed(2)} of a star.</p>${chart}${legend}</section>
 <section style="grid-column:1/-1"><h2>What moved the rating</h2><p>Every change in the star counts, newest first. A review added or removed changes the average a little: one new 5★ review adds only about +0.0006, so the average can look unchanged at three digits.</p><table class="mv"><tr><th>Seen at</th><th>What changed</th><th>Average</th><th>Effect</th></tr>${rows}</table></section>
 ${takenCard}
+${hidCard}
 ${repCard}
 <section class="live"><h2>What one review does</h2><p>At today's numbers (${num(n)} reviews, average ${avgNow.toFixed(3)}).</p><table class="mv">${one}</table>
 ${goals ? `<p style="margin-top:14px">How many more 5★ reviews, with no new low ones, to move the number Google shows (this assumes Google rounds 4.25 up to 4.3, which we have not confirmed):</p><table class="mv">${goals}</table>` : ''}</section>
@@ -274,6 +285,7 @@ ${kpi('Total on Google', num(total), `Reviews on our <a href="${URL}" target="_b
 ${kpi('Average rating', average.toFixed(2), `Google shows ${average.toFixed(1)} out of 5`)}
 ${rep ? kpi('Unfair reviews removed', `${rep.removed} of ${rep.sent}`, `Reported by us, removed by Google`) : ''}
 ${rep && rep.gone ? kpi('Reviews that disappeared', rep.gone.length, `${rep.gone.filter((x) => x.stars < 4).length} low-star and ${rep.gone.filter((x) => x.stars >= 4).length} five-star, since 13 Dec`) : ''}
+${hiddenItems(state, rep).length ? kpi('Went hidden', hiddenItems(state, rep).length, 'Were visible in public search, not any more. Still in the owner list') : ''}
 </div>
 <div class="tabs">
 <input class="tabr" type="radio" name="tab" id="t1" checked aria-label="Overview">
@@ -367,8 +379,8 @@ function publish() {
     const nowShowing = [], notFound = [];
     for (const [name, isShowing] of Object.entries(names.found)) {
       const w = state.watch[name] || (state.watch[name] = { status: 'hidden', since: at });
-      if (isShowing && w.status !== 'showing') { nowShowing.push(name); Object.assign(w, { status: 'showing', since: at }); }
-      else if (!isShowing && w.status === 'showing') { notFound.push(name); Object.assign(w, { status: 'hidden', since: at }); }
+      if (isShowing && w.status !== 'showing') { nowShowing.push(name); Object.assign(w, { status: 'showing', since: at }); delete w.wasShowing; delete w.showingSince; }
+      else if (!isShowing && w.status === 'showing') { notFound.push(name); Object.assign(w, { status: 'hidden', since: at, wasShowing: true, showingSince: state.watchAtText || w.since }); }
     }
     const list = (a) => a.length > 3 ? `${a.slice(0, 3).join(', ')} and ${a.length - 3} more` : a.join(', ');
     if (nowShowing.length) state.events.push(`${at}: found by public search: ${list(nowShowing)}`);

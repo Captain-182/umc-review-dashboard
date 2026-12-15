@@ -1,1 +1,89 @@
-{"sentAt":"13 Dec","at":"15 Dec, 16:30","sent":6,"removed":5,"items":[{"stars":1,"removed":true},{"stars":1,"removed":true},{"stars":2,"removed":true},{"stars":3,"removed":true},{"stars":3,"removed":true},{"stars":3,"removed":false}],"marks":[{"at":"14 Dec, 06:24","text":"5 low-star reviews disappeared. They match the 5 reviews we reported that are no longer in the owner list","reported":"All 5"}],"gone":[{"seen":"14 Dec, 06:24","stars":1,"name":"abuali Hammady","reported":true},{"seen":"14 Dec, 06:24","stars":1,"name":"Alamri","reported":true,"note":"matched by name only"},{"seen":"14 Dec, 06:24","stars":2,"name":"ورثة محمد سلطان الخيلي","reported":true},{"seen":"14 Dec, 06:24","stars":3,"name":"ۦٱۛٱۛلعـꦿـ⃕ـڪـيـᬽـدي ༒","reported":true},{"seen":"14 Dec, 06:24","stars":3,"name":"SALEM ALBREIKI","reported":true},{"seen":"Between 13 Dec 15:40 and 14 Dec 16:10","stars":5,"name":"Mohamed Alkhyeli","reported":false,"note":"hidden inside the public counts"}]}
+{
+ "sentAt": "13 Dec",
+ "at": "15 Dec, 16:30",
+ "sent": 6,
+ "removed": 5,
+ "items": [
+  {
+   "stars": 1,
+   "removed": true
+  },
+  {
+   "stars": 1,
+   "removed": true
+  },
+  {
+   "stars": 2,
+   "removed": true
+  },
+  {
+   "stars": 3,
+   "removed": true
+  },
+  {
+   "stars": 3,
+   "removed": true
+  },
+  {
+   "stars": 3,
+   "removed": false
+  }
+ ],
+ "marks": [
+  {
+   "at": "14 Dec, 06:24",
+   "text": "5 low-star reviews disappeared. They match the 5 reviews we reported that are no longer in the owner list",
+   "reported": "All 5"
+  }
+ ],
+ "gone": [
+  {
+   "seen": "14 Dec, 06:24",
+   "stars": 1,
+   "name": "abuali Hammady",
+   "reported": true
+  },
+  {
+   "seen": "14 Dec, 06:24",
+   "stars": 1,
+   "name": "Alamri",
+   "reported": true,
+   "note": "matched by name only"
+  },
+  {
+   "seen": "14 Dec, 06:24",
+   "stars": 2,
+   "name": "ورثة محمد سلطان الخيلي",
+   "reported": true
+  },
+  {
+   "seen": "14 Dec, 06:24",
+   "stars": 3,
+   "name": "ۦٱۛٱۛلعـꦿـ⃕ـڪـيـᬽـدي ༒",
+   "reported": true
+  },
+  {
+   "seen": "14 Dec, 06:24",
+   "stars": 3,
+   "name": "SALEM ALBREIKI",
+   "reported": true
+  },
+  {
+   "seen": "Between 13 Dec 15:40 and 14 Dec 16:10",
+   "stars": 5,
+   "name": "Mohamed Alkhyeli",
+   "reported": false,
+   "note": "hidden inside the public counts"
+  }
+ ],
+ "hid": [
+  {
+   "name": "Ali Salmeen",
+   "showing": "Before 15 Dec",
+   "missing": "15 Dec",
+   "stars": null,
+   "inOwner": true,
+   "note": "You saw it, then it was gone (you wrote \"Ali Salem\"). Owner-list spelling; posted 11 weeks ago, text \"Very service\". Not confirmed here: public search cannot look up names or very short wording."
+  }
+ ]
+}
