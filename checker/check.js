@@ -48,8 +48,13 @@ async function readListing(afterRead) {
 function hiddenItems(state, rep) {
   const hand = (rep && rep.hid) || [];
   const auto = Object.entries(state.watch || {}).filter(([n, v]) => v.status === 'hidden' && v.wasShowing && !hand.some((h) => h.name === n))
-    .map(([name, v]) => ({ name, showing: v.showingSince || 'earlier', missing: v.since, auto: true }));
+    .map(([name, v]) => ({ name, showing: v.showingSince || 'earlier', missing: v.since, auto: true,
+      status: v.kind === 'removed' ? `Probably deleted: the public total dropped by ${v.seenDrop || 1} since it was last seen` : 'Hidden: the public total did not drop' }));
   return hand.concat(auto);
+}
+
+function cameBack(state) {
+  return Object.entries(state.watch || {}).filter(([, v]) => v.status === 'showing' && v.backAt).map(([name, v]) => ({ name, missing: v.backFrom, back: v.backAt }));
 }
 
 function historyTab(state, rep, goneNames) {
@@ -127,8 +132,11 @@ function historyTab(state, rep, goneNames) {
   const others = (goneNames || []).filter((n) => !listed.some((x) => x.name === n));
   const goneChips = others.length ? `<p class="small">Other tracked reviewers who are not in the owner list (${others.length}). We cannot tell when they left or what stars they gave, so they are not counted above:</p><ul class="chips">${others.map((n) => `<li dir="auto">${esc(n)}</li>`).join('')}</ul>` : '';
   const hid = hiddenItems(state, rep);
-  const hidRows = hid.map((x) => `<tr><td>${esc(x.showing)}</td><td>${esc(x.missing)}</td><td>${x.stars ? x.stars + '★' : '?'}</td><td dir="auto" style="text-align:left;white-space:normal;min-width:230px">${esc(x.name)}${x.note ? `<br><small class="muted">${esc(x.note)}</small>` : ''}</td><td>${x.inOwner === false ? 'No' : 'Yes'}</td></tr>`).join('');
-  const hidCard = `<section class="hidden" style="grid-column:1/-1"><h2>Reviews that went hidden<b>${hid.length}</b></h2><p>These were visible in a public, signed-out search and are not any more, yet they are still in the owner list and the public total did not drop. So Google is holding them back from the public page without deleting them. Reviews that are deleted are in the table above instead.</p>${hid.length ? `<table class="mv"><tr><th>Last seen public</th><th>First missing</th><th>Stars</th><th style="text-align:left">Reviewer</th><th>Still in owner list?</th></tr>${hidRows}</table>` : '<p class="small">None yet.</p>'}</section>`;
+  const hidRows = hid.map((x) => `<tr><td>${esc(x.showing)}</td><td>${esc(x.missing)}</td><td>${x.stars ? x.stars + '★' : '?'}</td><td dir="auto" style="text-align:left;white-space:normal;min-width:230px">${esc(x.name)}${x.note ? `<br><small class="muted">${esc(x.note)}</small>` : ''}</td><td style="text-align:left;white-space:normal">${esc(x.status || (x.inOwner === false ? 'Not in the owner list' : 'Still in the owner list'))}</td></tr>`).join('');
+  const back = cameBack(state);
+  const backRows = back.map((x) => `<tr><td dir="auto" style="text-align:left">${esc(x.name)}</td><td>${esc(x.missing)}</td><td>${esc(x.back)}</td></tr>`).join('');
+  const evs = state.events.filter((e) => /public search/.test(e)).slice(-12).reverse().map((e) => `<li dir="auto">${esc(e)}</li>`).join('');
+  const hidCard = `<section class="hidden" style="grid-column:1/-1"><h2>Reviews that went hidden<b>${hid.length}</b></h2><p>Reviews that were visible in a public, signed-out search and are not any more. "Hidden" means the public total did not drop, so Google is probably holding the review back without deleting it. "Probably deleted" means the total dropped too. Reviews seen in the owner list comparison are in the table above.</p>${hid.length ? `<table class="mv"><tr><th>Last seen public</th><th>First missing</th><th>Stars</th><th style="text-align:left">Reviewer</th><th style="text-align:left">What it looks like</th></tr>${hidRows}</table>` : '<p class="small">None yet.</p>'}${back.length ? `<h3 style="margin:16px 0 6px;font-size:1rem">Came back (${back.length})</h3><table class="mv"><tr><th style="text-align:left">Reviewer</th><th>Went missing</th><th>Back</th></tr>${backRows}</table>` : ''}<p class="small" style="margin-top:14px">Every check looks up a few more tracked reviewers (the whole list is covered about once an hour) and notes who went missing or came back. A reviewer whose wording is too short to search, like Ali Salmeen, cannot be tracked this way.</p>${evs ? `<details><summary>Latest status changes</summary><ul class="list">${evs}</ul></details>` : ''}</section>`;
   const takenCard = `<section class="gone" style="grid-column:1/-1"><h2>Reviews that disappeared<b>${listed.length || lost.length}</b></h2><p>Every review we know left the page, not only the ones we reported. Google may have removed it, or the customer may have deleted it: this page cannot tell which. Names come from comparing the owner list on different days.</p><table class="mv"><tr><th>Seen</th><th>Stars</th><th style="text-align:left">Reviewer</th><th>We reported it?</th></tr>${lostRows}</table>${goneChips}</section>`;
 
   return `<div class="kpis">
@@ -285,7 +293,7 @@ ${kpi('Total on Google', num(total), `Reviews on our <a href="${URL}" target="_b
 ${kpi('Average rating', average.toFixed(2), `Google shows ${average.toFixed(1)} out of 5`)}
 ${rep ? kpi('Unfair reviews removed', `${rep.removed} of ${rep.sent}`, `Reported by us, removed by Google`) : ''}
 ${rep && rep.gone ? kpi('Reviews that disappeared', rep.gone.length, `${rep.gone.filter((x) => x.stars < 4).length} low-star and ${rep.gone.filter((x) => x.stars >= 4).length} five-star, since 13 Dec`) : ''}
-${hiddenItems(state, rep).length ? kpi('Went hidden', hiddenItems(state, rep).length, 'Were visible in public search, not any more. Still in the owner list') : ''}
+${hiddenItems(state, rep).length ? kpi('Went hidden', hiddenItems(state, rep).length, `Were visible in public search, not any more${cameBack(state).length ? `. ${cameBack(state).length} came back` : ''}`) : ''}
 </div>
 <div class="tabs">
 <input class="tabr" type="radio" name="tab" id="t1" checked aria-label="Overview">
@@ -350,7 +358,7 @@ function publish() {
   // Name look-ups need a window; a Linux machine without a display can only do the totals.
   const hasScreen = process.platform !== 'linux' || !!process.env.DISPLAY;
   const namesDue = hasScreen && !process.argv.includes('--skip-names') &&
-    (process.argv.includes('--names-now') || !state.watchAt || Date.now() - Date.parse(state.watchAt) > 170 * 60 * 1000);
+    true;
   const { total, stars, names } = await readListing(namesDue ? async (page, listing) => {
     const sum = Object.values(listing.stars).reduce((a, b) => a + b, 0);
     if (!listing.total || Object.keys(listing.stars).length !== 5 || Math.abs(sum - listing.total) > 3) return null;
@@ -358,7 +366,7 @@ function publish() {
     const start = (state.watchCursor || 0) % watch.length;
     const order = [...watch.slice(start), ...watch.slice(0, start)];
     log(`looking up the tracked reviewers, starting at ${start + 1} of ${watch.length}`);
-    const r = await checkNames(page, order, log, Date.now() + 14 * 60 * 1000);
+    const r = await checkNames(page, order, log, Date.now() + 6 * 60 * 1000);
     r.start = start;
     return r;
   } : null);
@@ -376,15 +384,30 @@ function publish() {
   if (changed || !last || last.at.split(',')[0] !== at.split(',')[0]) state.history.push({ at, total, stars });
   if (names && names.stopped) log(`name check stopped early: ${names.stopped}`);
   if (names && Object.keys(names.found).length) {
-    const nowShowing = [], notFound = [];
+    const nowShowing = [], came = [], hiddenNow = [], removedNow = [];
     for (const [name, isShowing] of Object.entries(names.found)) {
       const w = state.watch[name] || (state.watch[name] = { status: 'hidden', since: at });
-      if (isShowing && w.status !== 'showing') { nowShowing.push(name); Object.assign(w, { status: 'showing', since: at }); delete w.wasShowing; delete w.showingSince; }
-      else if (!isShowing && w.status === 'showing') { notFound.push(name); Object.assign(w, { status: 'hidden', since: at, wasShowing: true, showingSince: state.watchAtText || w.since }); }
+      if (isShowing) {
+        if (w.status !== 'showing') {
+          if (w.wasShowing) { came.push(name); Object.assign(w, { backAt: at, backFrom: w.since }); delete w.wasShowing; }
+          else nowShowing.push(name);
+          Object.assign(w, { status: 'showing', since: at });
+        }
+        // Remember the public counts at the moment it was last seen, to tell a hidden review from a deleted one later.
+        Object.assign(w, { seenTotal: total, seenStars: stars });
+      } else if (w.status === 'showing') {
+        const dropped = w.seenTotal && total < w.seenTotal;
+        const kind = dropped ? 'removed' : 'hidden';
+        (dropped ? removedNow : hiddenNow).push(name);
+        Object.assign(w, { status: 'hidden', since: at, wasShowing: true, showingSince: state.watchAtText || w.since, kind, seenDrop: dropped ? w.seenTotal - total : 0 });
+        delete w.backAt; delete w.backFrom;
+      }
     }
     const list = (a) => a.length > 3 ? `${a.slice(0, 3).join(', ')} and ${a.length - 3} more` : a.join(', ');
     if (nowShowing.length) state.events.push(`${at}: found by public search: ${list(nowShowing)}`);
-    if (notFound.length) state.events.push(`${at}: no longer found by public search: ${list(notFound)}`);
+    if (came.length) state.events.push(`${at}: back in public search: ${list(came)}`);
+    if (hiddenNow.length) state.events.push(`${at}: no longer found by public search, public total did not drop (hidden): ${list(hiddenNow)}`);
+    if (removedNow.length) state.events.push(`${at}: no longer found by public search, public total dropped (probably deleted): ${list(removedNow)}`);
     const done = Object.keys(names.found).length;
     state.watchCursor = (names.start + done) % watch.length;
     state.watchAt = new Date().toISOString();
