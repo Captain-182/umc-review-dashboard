@@ -7,7 +7,7 @@
   "4": 72,
   "5": 866
  },
- "lastCheck": "15 Dec, 21:06",
+ "lastCheck": "15 Dec, 22:12",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -556,23 +556,63 @@
   },
   "Obaid Alzaabi": {
    "status": "showing",
-   "since": "13 Dec, 15:50"
+   "since": "13 Dec, 15:50",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "Kazi Masum": {
    "status": "showing",
-   "since": "13 Dec, 15:50"
+   "since": "13 Dec, 15:50",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "Mohammad Almzrouei": {
    "status": "showing",
-   "since": "13 Dec, 15:50"
+   "since": "13 Dec, 15:50",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "Saif Almazrouei": {
    "status": "showing",
-   "since": "13 Dec, 15:50"
+   "since": "13 Dec, 15:50",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "Hashel Alsereidi": {
    "status": "showing",
-   "since": "13 Dec, 15:50"
+   "since": "13 Dec, 15:50",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "Ahmed Bakry": {
    "status": "showing",
@@ -974,9 +1014,9 @@
    }
   ]
  },
- "watchCursor": 0,
- "watchAt": "2026-12-15T17:12:41.813Z",
- "watchAtText": "15 Dec, 21:06",
+ "watchCursor": 28,
+ "watchAt": "2026-12-15T18:18:50.529Z",
+ "watchAtText": "15 Dec, 22:12",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
