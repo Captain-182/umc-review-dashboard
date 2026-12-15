@@ -153,7 +153,7 @@ function render(state, rep, own) {
   const gone = own && own.gone ? own.gone : pick((v) => v.status === 'gone');
   const hidden = pick((v) => v.status === 'hidden').filter((n) => !gone.includes(n));
   const fresh = ((own && own.newest) || state.owner && state.owner.newest || []).map((x) => `\u2068${x.name}\u2069 (${x.stars ? x.stars + '★, ' : ''}${x.when})`);
-  const au = state.audit;
+  const au = (own && own.audit) || state.audit;
   const ow = own || state.owner;
   const sum = Object.values(stars).reduce((a, b) => a + b, 0);
   const average = ['1', '2', '3', '4', '5'].reduce((a, k) => a + k * stars[k], 0) / sum;
