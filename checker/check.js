@@ -93,9 +93,10 @@ function historyTab(state, rep, goneNames) {
   }).join('') || '<tr><td colspan="4">No change in the star counts yet.</td></tr>';
 
   // What the reviews we reported (and Google removed) did to the average.
-  const gone = ((rep && rep.items) || []).filter((x) => x.removed).map((x) => x.stars);
+  const listed = (rep && rep.gone) || [];
+  const gone = listed.length ? listed.map((x) => x.stars) : ((rep && rep.items) || []).filter((x) => x.removed).map((x) => x.stars);
   const without = gone.length ? (S + gone.reduce((a, b) => a + b, 0)) / (n + gone.length) : null;
-  const repCard = gone.length ? `<section class="new"><h2>What the removals did</h2><p>Google removed ${gone.length} of the reviews we reported (${gone.map((s) => s + '★').join(', ')}). If they were still counted, our average would be ${without.toFixed(3)} instead of ${avgNow.toFixed(3)}.</p><div class="big ok">${sgn(avgNow - without, 3)} on the average</div><p class="small">Worked out from the star levels of the reviews we reported, assuming nothing else changed.</p></section>` : '';
+  const repCard = gone.length ? `<section class="new"><h2>What the removals did</h2><p>${gone.length} reviews that we know of disappeared (${gone.map((x) => x + '★').join(', ')}). If they were still counted, our average would be ${without.toFixed(4)} instead of ${avgNow.toFixed(4)}.</p><div class="big ${avgNow >= without ? 'ok' : 'bad'}">${sgn(avgNow - without, 4)} on the average</div><p class="small">Worked out from their star levels, assuming nothing else changed. Removing the low-star reviews raises the average; losing a five-star lowers it a little.</p></section>` : '';
 
   // What a single review does at today's numbers, and how far the next half-point is.
   const eff = (d, m) => (S + d) / (n + m) - avgNow;
@@ -111,11 +112,14 @@ function historyTab(state, rep, goneNames) {
     const l = ['5', '4', '3', '2', '1'].filter((k) => b.stars[k] < a.stars[k]).map((k) => `${a.stars[k] - b.stars[k]} ${NAME[k]}`);
     if (l.length) lost.push({ at: b.at, text: l.join(', ') });
   }
-  const also = (rep && rep.also) || [];
-  const lostRows = lost.reverse().map((x) => { const mk = marks.find((m) => m.at === x.at); return `<tr><td>${esc(x.at)}</td><td>${esc(x.text)}</td><td>${mk && mk.reported ? esc(mk.reported) : 'No'}</td></tr>`; }).join('') || '<tr><td colspan="3">None seen in the public counts yet.</td></tr>';
-  const goneChips = (goneNames || []).length ? `<p class="small">Tracked reviewers no longer in the owner list (${goneNames.length}), stars not recorded:</p><ul class="chips">${goneNames.map((n) => `<li dir="auto">${esc(n)}</li>`).join('')}</ul>` : '';
-  const alsoList = also.length ? `<p class="small"><b>Also found:</b></p><ul class="list">${also.map((x) => `<li><span>${esc(x.when)}: ${esc(x.text)}</span></li>`).join('')}</ul>` : '';
-  const takenCard = `<section class="gone" style="grid-column:1/-1"><h2>Reviews that disappeared</h2><p>Every review that left the page, not only the ones we reported. Google may have removed it, or the customer may have deleted it: this page cannot tell which. The public count only shows a drop when nothing was added in the same period, so some removals are found from the owner list instead.</p><table class="mv"><tr><th>Seen at</th><th>What disappeared</th><th>Reported by us?</th></tr>${lostRows}</table>${alsoList}${goneChips}</section>`;
+
+  const named = listed.map((x) => `<tr><td>${esc(x.seen)}</td><td>${x.stars}★</td><td dir="auto">${esc(x.name)}${x.note ? ` <small class="muted">${esc(x.note)}</small>` : ''}</td><td>${x.reported ? 'Yes' : 'No'}</td></tr>`).join('');
+  const unnamed = lost.filter((x) => !listed.some((g) => g.seen === x.at)).map((x) => `<tr><td>${esc(x.at)}</td><td colspan="2">${esc(x.text)} (not identified)</td><td>Unknown</td></tr>`).join('');
+  const lostRows = named + unnamed || '<tr><td colspan="4">None seen yet.</td></tr>';
+  const others = (goneNames || []).filter((n) => !listed.some((x) => x.name === n));
+  const goneChips = others.length ? `<p class="small">Other tracked reviewers who are not in the owner list (${others.length}). We cannot tell when they left or what stars they gave, so they are not counted above:</p><ul class="chips">${others.map((n) => `<li dir="auto">${esc(n)}</li>`).join('')}</ul>` : '';
+  const alsoList = '';
+  const takenCard = `<section class="gone" style="grid-column:1/-1"><h2>Reviews that disappeared<b>${listed.length || lost.length}</b></h2><p>Every review we know left the page, not only the ones we reported. Google may have removed it, or the customer may have deleted it: this page cannot tell which. Names come from comparing the owner list on different days.</p><table class="mv"><tr><th>Seen</th><th>Stars</th><th>Reviewer</th><th>We reported it?</th></tr>${lostRows}</table>${goneChips}</section>`;
 
   return `<div class="kpis">
 ${kpi('Change since ' + esc(first.at.split(',')[0]), sgn(avgNow - avgFirst, 3), `${avgFirst.toFixed(3)} → ${avgNow.toFixed(3)} (${esc(netDelta)})`, cls(avgNow - avgFirst))}
@@ -269,6 +273,7 @@ section .small{font-size:13px;margin:10px 0 0}
 ${kpi('Total on Google', num(total), `Reviews on our <a href="${URL}" target="_blank" rel="noopener">Google Maps page</a>`)}
 ${kpi('Average rating', average.toFixed(2), `Google shows ${average.toFixed(1)} out of 5`)}
 ${rep ? kpi('Unfair reviews removed', `${rep.removed} of ${rep.sent}`, `Reported by us, removed by Google`) : ''}
+${rep && rep.gone ? kpi('Reviews that disappeared', rep.gone.length, `${rep.gone.filter((x) => x.stars < 4).length} low-star and ${rep.gone.filter((x) => x.stars >= 4).length} five-star, since 13 Dec`) : ''}
 </div>
 <div class="tabs">
 <input class="tabr" type="radio" name="tab" id="t1" checked aria-label="Overview">
