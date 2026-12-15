@@ -7,7 +7,7 @@
   "4": 72,
   "5": 866
  },
- "lastCheck": "15 Dec, 20:23",
+ "lastCheck": "15 Dec, 20:45",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -652,7 +652,15 @@
   },
   "بو مانع": {
    "status": "showing",
-   "since": "13 Dec, 19:00"
+   "since": "13 Dec, 19:00",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "عبدالله غيث راشد الحمادي": {
    "status": "hidden",
@@ -660,7 +668,15 @@
   },
   "ابو خالد": {
    "status": "showing",
-   "since": "13 Dec, 19:00"
+   "since": "13 Dec, 19:00",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "Talal Murah": {
    "status": "hidden",
@@ -712,15 +728,39 @@
   },
   "Usama Sarwar": {
    "status": "showing",
-   "since": "14 Dec, 06:24"
+   "since": "14 Dec, 06:24",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "ابوطارق الريامي": {
    "status": "showing",
-   "since": "14 Dec, 06:24"
+   "since": "14 Dec, 06:24",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "Ali Anwer": {
    "status": "showing",
-   "since": "14 Dec, 06:24"
+   "since": "14 Dec, 06:24",
+   "seenTotal": 1194,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 866
+   }
   },
   "Ranaali alirana": {
    "status": "hidden",
@@ -870,9 +910,9 @@
    }
   ]
  },
- "watchCursor": 50,
- "watchAt": "2026-12-15T16:30:15.483Z",
- "watchAtText": "15 Dec, 20:23",
+ "watchCursor": 72,
+ "watchAt": "2026-12-15T16:51:32.745Z",
+ "watchAtText": "15 Dec, 20:45",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
