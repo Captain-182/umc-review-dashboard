@@ -113,13 +113,13 @@ function historyTab(state, rep, goneNames) {
     if (l.length) lost.push({ at: b.at, text: l.join(', ') });
   }
 
-  const named = listed.map((x) => `<tr><td>${esc(x.seen)}</td><td>${x.stars}★</td><td dir="auto">${esc(x.name)}${x.note ? ` <small class="muted">${esc(x.note)}</small>` : ''}</td><td>${x.reported ? 'Yes' : 'No'}</td></tr>`).join('');
+  const named = listed.map((x) => `<tr><td>${esc(x.seen)}</td><td>${x.stars}★</td><td dir="auto" style="text-align:left">${esc(x.name)}${x.note ? ` <small class="muted">${esc(x.note)}</small>` : ''}</td><td>${x.reported ? 'Yes' : 'No'}</td></tr>`).join('');
   const unnamed = lost.filter((x) => !listed.some((g) => g.seen === x.at)).map((x) => `<tr><td>${esc(x.at)}</td><td colspan="2">${esc(x.text)} (not identified)</td><td>Unknown</td></tr>`).join('');
   const lostRows = named + unnamed || '<tr><td colspan="4">None seen yet.</td></tr>';
   const others = (goneNames || []).filter((n) => !listed.some((x) => x.name === n));
   const goneChips = others.length ? `<p class="small">Other tracked reviewers who are not in the owner list (${others.length}). We cannot tell when they left or what stars they gave, so they are not counted above:</p><ul class="chips">${others.map((n) => `<li dir="auto">${esc(n)}</li>`).join('')}</ul>` : '';
   const alsoList = '';
-  const takenCard = `<section class="gone" style="grid-column:1/-1"><h2>Reviews that disappeared<b>${listed.length || lost.length}</b></h2><p>Every review we know left the page, not only the ones we reported. Google may have removed it, or the customer may have deleted it: this page cannot tell which. Names come from comparing the owner list on different days.</p><table class="mv"><tr><th>Seen</th><th>Stars</th><th>Reviewer</th><th>We reported it?</th></tr>${lostRows}</table>${goneChips}</section>`;
+  const takenCard = `<section class="gone" style="grid-column:1/-1"><h2>Reviews that disappeared<b>${listed.length || lost.length}</b></h2><p>Every review we know left the page, not only the ones we reported. Google may have removed it, or the customer may have deleted it: this page cannot tell which. Names come from comparing the owner list on different days.</p><table class="mv"><tr><th>Seen</th><th>Stars</th><th style="text-align:left">Reviewer</th><th>We reported it?</th></tr>${lostRows}</table>${goneChips}</section>`;
 
   return `<div class="kpis">
 ${kpi('Change since ' + esc(first.at.split(',')[0]), sgn(avgNow - avgFirst, 3), `${avgFirst.toFixed(3)} → ${avgNow.toFixed(3)} (${esc(netDelta)})`, cls(avgNow - avgFirst))}
