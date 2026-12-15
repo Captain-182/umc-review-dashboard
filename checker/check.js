@@ -44,7 +44,7 @@ async function readListing(afterRead) {
 }
 
 // The "Rating history" tab: how each change in the star counts moved the average.
-function historyTab(state, rep) {
+function historyTab(state, rep, goneNames) {
   const K = ['1', '2', '3', '4', '5'];
   const NAME = { 1: 'one-star', 2: 'two-star', 3: 'three-star', 4: 'four-star', 5: 'five-star' };
   const cnt = (s) => K.reduce((a, k) => a + (s[k] || 0), 0);
@@ -89,7 +89,7 @@ function historyTab(state, rep) {
 
   const rows = moves.slice(-30).reverse().map((m) => {
     const d = m.after - m.before, mk = marks.find((x) => x.at === m.at);
-    return `<tr><td>${esc(m.at)}</td><td>${esc(m.parts)}${mk ? `<br><small class="ok">${esc(mk.text)}</small>` : ''}</td><td><span class="bf">${m.before.toFixed(3)} → </span>${m.after.toFixed(3)}</td><td class="${cls(d)} nw">${sgn(d, 3)}</td></tr>`;
+    return `<tr><td>${esc(m.at)}</td><td>${esc(m.parts)}${mk ? `<br><small class="ok">${esc(mk.text)}</small>` : ''}</td><td><span class="bf">${m.before.toFixed(4)} → </span>${m.after.toFixed(4)}</td><td class="${cls(d)} nw">${sgn(d, 4)}</td></tr>`;
   }).join('') || '<tr><td colspan="4">No change in the star counts yet.</td></tr>';
 
   // What the reviews we reported (and Google removed) did to the average.
@@ -104,6 +104,19 @@ function historyTab(state, rep) {
   const goals = [[4.25, '4.3'], [4.35, '4.4'], [4.45, '4.5']].filter(([t]) => avgNow < t)
     .map(([t, label]) => `<tr><td>Google would show ${label}</td><td>about ${num(Math.ceil((t * n - S) / (5 - t)))} more 5★ reviews</td></tr>`).join('');
 
+  // Every review that disappeared, not only the ones we reported.
+  const lost = [];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    const l = ['5', '4', '3', '2', '1'].filter((k) => b.stars[k] < a.stars[k]).map((k) => `${a.stars[k] - b.stars[k]} ${NAME[k]}`);
+    if (l.length) lost.push({ at: b.at, text: l.join(', ') });
+  }
+  const also = (rep && rep.also) || [];
+  const lostRows = lost.reverse().map((x) => { const mk = marks.find((m) => m.at === x.at); return `<tr><td>${esc(x.at)}</td><td>${esc(x.text)}</td><td>${mk && mk.reported ? esc(mk.reported) : 'No'}</td></tr>`; }).join('') || '<tr><td colspan="3">None seen in the public counts yet.</td></tr>';
+  const goneChips = (goneNames || []).length ? `<p class="small">Tracked reviewers no longer in the owner list (${goneNames.length}), stars not recorded:</p><ul class="chips">${goneNames.map((n) => `<li dir="auto">${esc(n)}</li>`).join('')}</ul>` : '';
+  const alsoList = also.length ? `<p class="small"><b>Also found:</b></p><ul class="list">${also.map((x) => `<li><span>${esc(x.when)}: ${esc(x.text)}</span></li>`).join('')}</ul>` : '';
+  const takenCard = `<section class="gone" style="grid-column:1/-1"><h2>Reviews that disappeared</h2><p>Every review that left the page, not only the ones we reported. Google may have removed it, or the customer may have deleted it: this page cannot tell which. The public count only shows a drop when nothing was added in the same period, so some removals are found from the owner list instead.</p><table class="mv"><tr><th>Seen at</th><th>What disappeared</th><th>Reported by us?</th></tr>${lostRows}</table>${alsoList}${goneChips}</section>`;
+
   return `<div class="kpis">
 ${kpi('Change since ' + esc(first.at.split(',')[0]), sgn(avgNow - avgFirst, 3), `${avgFirst.toFixed(3)} → ${avgNow.toFixed(3)} (${esc(netDelta)})`, cls(avgNow - avgFirst))}
 ${big ? kpi('Biggest single move', sgn(big.after - big.before, 3), `${esc(big.at)}: ${esc(big.parts)}`, cls(big.after - big.before)) : ''}
@@ -111,35 +124,77 @@ ${kpi('Reviews with 4 or 5 stars', share(nowS) + '%', `${share(first.stars)}% on
 </div>
 <div class="grid">
 <section class="live" style="grid-column:1/-1"><h2>Average rating over time</h2><p>Each dot is a check where the star counts changed (or the first check of a day). The line is zoomed in, so small moves look big: the whole scale is only ${(hi - lo).toFixed(2)} of a star.</p>${chart}${legend}</section>
-<section style="grid-column:1/-1"><h2>What moved the rating</h2><p>Every change in the star counts, newest first. A review added or removed changes the average a little; the last column is that change.</p><table class="mv"><tr><th>Seen at</th><th>What changed</th><th>Average</th><th>Effect</th></tr>${rows}</table></section>
+<section style="grid-column:1/-1"><h2>What moved the rating</h2><p>Every change in the star counts, newest first. A review added or removed changes the average a little: one new 5★ review adds only about +0.0006, so the average can look unchanged at three digits.</p><table class="mv"><tr><th>Seen at</th><th>What changed</th><th>Average</th><th>Effect</th></tr>${rows}</table></section>
+${takenCard}
 ${repCard}
 <section class="live"><h2>What one review does</h2><p>At today's numbers (${num(n)} reviews, average ${avgNow.toFixed(3)}).</p><table class="mv">${one}</table>
 ${goals ? `<p style="margin-top:14px">How many more 5★ reviews, with no new low ones, to move the number Google shows (this assumes Google rounds 4.25 up to 4.3, which we have not confirmed):</p><table class="mv">${goals}</table>` : ''}</section>
 </div>`;
 }
 
-function render(state, rep) {
+// Averages and a plain-words line for each change the checker has seen.
+const STAR_WORD = { 1: 'one-star', 2: 'two-star', 3: 'three-star', 4: 'four-star', 5: 'five-star' };
+const avgStars = (s) => ['1', '2', '3', '4', '5'].reduce((a, k) => a + k * (s[k] || 0), 0) / ['1', '2', '3', '4', '5'].reduce((a, k) => a + (s[k] || 0), 0);
+function describeChange(prev, cur) {
+  const parts = [];
+  for (const k of ['5', '4', '3', '2', '1']) {
+    const d = (cur.stars[k] || 0) - (prev.stars[k] || 0);
+    if (d) parts.push(`${Math.abs(d)} ${STAR_WORD[k]} ${d > 0 ? 'added' : 'gone'}`);
+  }
+  return parts.join(', ');
+}
+
+function render(state, rep, own) {
   const { total, stars } = state;
   const entries = Object.entries(state.watch || {});
   const pick = (f) => entries.filter(([, v]) => f(v)).map(([n]) => n);
   const showing = pick((v) => v.status === 'showing');
-  const gone = pick((v) => v.status === 'gone');
-  const hidden = pick((v) => v.status === 'hidden');
-  const fresh = ((state.owner && state.owner.newest) || []).map((x) => `\u2068${x.name}\u2069 (${x.stars ? x.stars + '★, ' : ''}${x.when})`);
+  // The owner list needs the owner's Google login, so it is read by hand and kept in owner.json.
+  const gone = own && own.gone ? own.gone : pick((v) => v.status === 'gone');
+  const hidden = pick((v) => v.status === 'hidden').filter((n) => !gone.includes(n));
+  const fresh = ((own && own.newest) || state.owner && state.owner.newest || []).map((x) => `\u2068${x.name}\u2069 (${x.stars ? x.stars + '★, ' : ''}${x.when})`);
   const au = state.audit;
-  const ow = state.owner;
+  const ow = own || state.owner;
   const sum = Object.values(stars).reduce((a, b) => a + b, 0);
   const average = ['1', '2', '3', '4', '5'].reduce((a, k) => a + k * stars[k], 0) / sum;
   const bars = ['5', '4', '3', '2', '1'].map((k) =>
     `<div class="bar"><span>${k} star</span><i><u style="width:${(stars[k] / sum * 100).toFixed(1)}%"></u></i><em>${num(stars[k])}</em></div>`).join('');
-  const changes = state.events.filter((e) => e.includes('→')).slice(-12).reverse().map((e) => `<li dir="auto">${esc(e)}</li>`).join('') || '<li>No change seen yet</li>';
-  const history = state.history.slice(-14).reverse().map((h) => `<tr><td>${esc(h.at)}</td><td>${num(h.total)}</td>${
+  const histAt = new Map(state.history.map((h, i) => [h.at, i]));
+  const changes = state.events.filter((e) => e.includes('→')).slice(-20).reverse().map((e) => {
+    const m = e.match(/^(.*?): ([\d,]+) → ([\d,]+)(?: \((.*)\))?$/);
+    if (!m) return `<li dir="auto">${esc(e)}</li>`;
+    const i = histAt.get(m[1]), cur = state.history[i], prev = i > 0 ? state.history[i - 1] : null;
+    let more = '';
+    if (cur && prev && cur.stars && prev.stars) {
+      const a0 = avgStars(prev.stars), a1 = avgStars(cur.stars);
+      more = `${describeChange(prev, cur)}. Average ${a0.toFixed(4)} → ${a1.toFixed(4)} (${a1 >= a0 ? '+' : '−'}${Math.abs(a1 - a0).toFixed(4)})`;
+    }
+    return `<li dir="auto"><b>${esc(m[1])}</b>: total ${m[2]} → ${m[3]}${m[4] ? ` (${esc(m[4])})` : ''}${more ? `<br><small>${esc(more)}</small>` : ''}</li>`;
+  }).join('') || '<li>No change seen yet</li>';
+  const hl = state.history;
+  const noteFor = (i) => {
+    const h = hl[i], p = hl[i - 1];
+    if (!p) return 'First record';
+    if (p.total === h.total && JSON.stringify(p.stars) === JSON.stringify(h.stars)) return 'No change (first check of the day)';
+    if (p.stars && h.stars) return describeChange(p, h);
+    const d = h.total - p.total;
+    return `${d > 0 ? '+' : '−'}${Math.abs(d)} review${Math.abs(d) === 1 ? '' : 's'} (stars not recorded then)`;
+  };
+  const history = hl.map((h, i) => [h, i]).slice(-14).reverse().map(([h, i]) => `<tr><td>${esc(h.at)}<br><small class="muted">${esc(noteFor(i))}</small></td><td>${num(h.total)}</td>${
     ['5', '4', '3', '2', '1'].map((k) => `<td>${h.stars ? num(h.stars[k]) : '–'}</td>`).join('')}</tr>`).join('');
   const chips = (names) => `<ul class="chips">${names.map((n) => `<li dir="auto">${esc(n)}</li>`).join('') || '<li class="none">None</li>'}</ul>`;
   const panel = (cls, title, note, names) =>
     `<section class="${cls}"><h2>${title}<b>${names.length}</b></h2><p>${esc(note)}</p>${chips(names)}</section>`;
   const gap = ow ? ow.total - total : 0;
   const kpi = (label, value, sub) => `<div class="kpi"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div>`;
+
+  const explain = `<section class="note"><strong>What these mean</strong><ul class="how2">
+<li><b>Your owner list</b> is the list inside your Google Business account. The public checker cannot open it (it needs your Google login), so it is read by hand and only changes when someone reads it. Last read: ${ow ? esc(ow.at) : 'never'}. Google's automatic access (the API) has not been approved yet.</li>
+<li><b>Found by wording</b>: for each review that has enough words, the checker searches Google Maps the way any customer would (signed out) for a few of its own words. If that review appears under its writer's name, it is publicly visible. ${au ? `At the last full check (${esc(au.at)}), ${num(au.found)} of ${num(au.searchable)} were found.` : ''} "Not found" does not prove a review is hidden: common words match hundreds of reviews.</li>
+<li><b>Not found by public search</b>: reviews we looked up by their wording and did not find. Rechecked about every 3 hours.</li>
+<li><b>Gone</b>: reviews that were in the owner list before and are not now. Google may have removed them, or the customer may have deleted them. This page cannot tell which.</li>
+<li><b>New</b>: the newest reviews in the owner list. <b>Showing publicly</b>: reviews found by that signed-out search.</li>
+</ul></section>`;
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -173,6 +228,7 @@ ul{margin:0;padding:0;list-style:none} .list li{padding:6px 0;border-top:1px sol
 .bar u{display:block;height:100%;background:#2b3a86} .bar em{width:42px;text-align:right;font-style:normal}
 table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:6px 0;border-top:1px solid #eceef2;text-align:right} th{border-top:0;font-weight:600;color:#5a6275;font-size:13px}
 td:first-child,th:first-child{text-align:left}
+td:not(:first-child),th:not(:first-child){padding-left:9px;white-space:nowrap} table.mv td:nth-child(2),table.mv th:nth-child(2){white-space:normal}
 .note{background:#fff;border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:14px;color:#3a4256;border-left:5px solid #9aa3b5}
 details summary{cursor:pointer;color:#2b3a86;font-weight:600;margin-top:2px}
 .col{display:grid;gap:16px;align-content:start}
@@ -196,6 +252,7 @@ box-shadow:0 10px 18px -6px rgba(43,58,134,.55),0 2px 4px rgba(20,26,43,.2)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tabbar label,.pane{transition:none;animation:none!important}}
 body{-webkit-user-select:none;user-select:none;caret-color:transparent} .chips,.chips li{-webkit-user-select:text;user-select:text}
+.muted{color:#5a6275;font-size:12px} .how2{margin:6px 0 0;padding-left:20px;list-style:disc} .how2 li{padding:3px 0}
 .nw{white-space:nowrap;padding-left:10px}.bad{color:#c0392b;font-weight:600} .big{font-size:24px;font-weight:700}
 @media(max-width:600px){.bf{display:none} .chart text{font-size:21px} table.mv td:nth-child(2){padding-left:6px} .tabbar label{flex:1;text-align:center}} .kpi strong.ok,.kpi strong.bad{font-weight:700}
 table.mv td:nth-child(2){text-align:left;padding-left:12px} table.mv th:nth-child(2){text-align:left;padding-left:12px}
@@ -240,6 +297,7 @@ ${ow ? kpi('Your owner list', num(ow.total), `${ow.stars ? num(ow.stars['5']) + 
 ${au ? kpi('Found by wording', `${num(au.found)} of ${num(au.searchable)}`, `${num(au.notFound)} not found (${esc(au.at)})`) : ''}
 </div>
 ${ow ? `<div class="note">Your owner list holds ${num(ow.total)} reviews and Google's public count is ${num(total)}. Google's public count can lag, or leave out a review it is holding back; this page cannot see which one.${au ? ` ${num(au.searchable)} reviews have enough wording to look up by their own text, and ${num(au.found)} of those were found by a signed-out search. The other ${num(ow.total - au.searchable)} are star-only or too short to search.` : ''}</div>` : ''}
+${explain}
 <div class="grid">
 ${panel('hidden', 'Not found by public search', `Looked up by their own wording and not found. Short wording like "very good garage" matches hundreds of reviews, so a miss is not proof a review is hidden${state.watchAtText ? ` (last look ${state.watchAtText})` : ''}. Rechecked about every 3 hours.`, hidden)}
 ${panel('gone', 'Gone', `Showing earlier; not in the owner list under that name${ow ? ` (${ow.at})` : ''}.`, gone)}
@@ -249,7 +307,7 @@ ${panel('new', 'New', `Newest reviews in the owner list${ow ? ` (${ow.at})` : ''
 </details>
 </div>
 <div class="pane" id="p2">
-${historyTab(state, rep)}
+${historyTab(state, rep, gone)}
 </div>
 </div>
 </main>
@@ -318,7 +376,7 @@ function publish() {
   }
   Object.assign(state, { total, stars, lastCheck: at });
   if (!dryRun) git('pull', '--rebase', '--autostash', '--quiet');
-  fs.writeFileSync(path.join(SITE, 'index.html'), render(state, JSON.parse(fs.readFileSync(file('reported.json'), 'utf8'))));
+  fs.writeFileSync(path.join(SITE, 'index.html'), render(state, JSON.parse(fs.readFileSync(file('reported.json'), 'utf8')), fs.existsSync(file('owner.json')) ? JSON.parse(fs.readFileSync(file('owner.json'), 'utf8')) : null));
   if (!dryRun) publish();
   fs.writeFileSync(file('state.json'), JSON.stringify(state, null, 1));
   log(`ok total=${total}${dryRun ? ' (not pushed)' : ''}`);
