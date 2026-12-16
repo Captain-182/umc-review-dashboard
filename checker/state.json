@@ -7,7 +7,7 @@
   "4": 72,
   "5": 867
  },
- "lastCheck": "16 Dec, 08:29",
+ "lastCheck": "16 Dec, 08:51",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -31,7 +31,8 @@
   "15 Dec, 17:37: 1,192 → 1,193 (5 star +1)",
   "15 Dec, 17:37: found by public search: Samsung, Rana, Yousif Almarzooqi and 2 more",
   "15 Dec, 18:53: 1,193 → 1,194 (5 star +1)",
-  "16 Dec, 04:43: 1,194 → 1,195 (5 star +1)"
+  "16 Dec, 04:43: 1,194 → 1,195 (5 star +1)",
+  "16 Dec, 08:51: found by public search: Haja Kuthbudeen"
  ],
  "history": [
   {
@@ -686,8 +687,16 @@
    }
   },
   "Haja Kuthbudeen": {
-   "status": "hidden",
-   "since": "13 Dec, 16:20"
+   "status": "showing",
+   "since": "16 Dec, 08:51",
+   "seenTotal": 1195,
+   "seenStars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 867
+   }
   },
   "samar kumar": {
    "status": "hidden",
@@ -1037,9 +1046,9 @@
    }
   ]
  },
- "watchCursor": 32,
- "watchAt": "2026-12-16T04:35:57.491Z",
- "watchAtText": "16 Dec, 08:29",
+ "watchCursor": 60,
+ "watchAt": "2026-12-16T04:57:05.500Z",
+ "watchAtText": "16 Dec, 08:51",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
