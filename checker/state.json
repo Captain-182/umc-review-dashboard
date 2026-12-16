@@ -7,7 +7,7 @@
   "4": 72,
   "5": 868
  },
- "lastCheck": "16 Dec, 20:02",
+ "lastCheck": "16 Dec, 20:24",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -593,37 +593,37 @@
   "Obaid Alzaabi": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Kazi Masum": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Mohammad Almzrouei": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Saif Almazrouei": {
@@ -861,13 +861,13 @@
   "عبد الله اليعقوبي": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Melville AS": {
@@ -885,25 +885,25 @@
   "Waleed AlShamsi": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Ahmad Tayel": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Muhammad Ajmal Siddiqui": {
@@ -953,61 +953,61 @@
   "Samsung": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Rana": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Yousif Almarzooqi": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Medhat Abbas": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   },
   "Rahamathullah Noormohamed": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1195,
+   "seenTotal": 1196,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 867
+    "5": 868
    }
   }
  },
@@ -1058,9 +1058,9 @@
    }
   ]
  },
- "watchCursor": 73,
- "watchAt": "2026-12-16T16:09:05.902Z",
- "watchAtText": "16 Dec, 20:02",
+ "watchCursor": 3,
+ "watchAt": "2026-12-16T16:30:14.856Z",
+ "watchAtText": "16 Dec, 20:24",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
