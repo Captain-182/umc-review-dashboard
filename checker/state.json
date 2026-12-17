@@ -7,7 +7,7 @@
   "4": 72,
   "5": 870
  },
- "lastCheck": "17 Dec, 13:03",
+ "lastCheck": "17 Dec, 13:24",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -37,7 +37,8 @@
   "17 Dec, 09:04: 1,196 → 1,197 (5 star +1)",
   "17 Dec, 10:56: 1,197 → 1,198 (5 star +1)",
   "17 Dec, 11:17: 1,198 → 1,199 (5 star +1)",
-  "17 Dec, 12:21: 1,199 → 1,198 (5 star −1)"
+  "17 Dec, 12:21: 1,199 → 1,198 (5 star −1)",
+  "17 Dec, 13:24: no longer found by public search, public total did not drop (hidden): Rana"
  ],
  "history": [
   {
@@ -944,25 +945,25 @@
   "Waleed AlShamsi": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 870
    }
   },
   "Ahmad Tayel": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 870
    }
   },
   "Muhammad Ajmal Siddiqui": {
@@ -1022,8 +1023,8 @@
    }
   },
   "Rana": {
-   "status": "showing",
-   "since": "15 Dec, 17:37",
+   "status": "hidden",
+   "since": "17 Dec, 13:24",
    "seenTotal": 1198,
    "seenStars": {
     "1": 143,
@@ -1031,7 +1032,11 @@
     "3": 80,
     "4": 72,
     "5": 870
-   }
+   },
+   "wasShowing": true,
+   "showingSince": "17 Dec, 13:03",
+   "kind": "hidden",
+   "seenDrop": 0
   },
   "Yousif Almarzooqi": {
    "status": "showing",
@@ -1117,9 +1122,9 @@
    }
   ]
  },
- "watchCursor": 76,
- "watchAt": "2026-12-17T09:09:51.003Z",
- "watchAtText": "17 Dec, 13:03",
+ "watchCursor": 6,
+ "watchAt": "2026-12-17T09:31:07.890Z",
+ "watchAtText": "17 Dec, 13:24",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
