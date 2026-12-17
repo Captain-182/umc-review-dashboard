@@ -7,7 +7,7 @@
   "4": 72,
   "5": 869
  },
- "lastCheck": "17 Dec, 09:32",
+ "lastCheck": "17 Dec, 09:53",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -652,25 +652,25 @@
   "Saif Almazrouei": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1196,
+   "seenTotal": 1197,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 868
+    "5": 869
    }
   },
   "Hashel Alsereidi": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1196,
+   "seenTotal": 1197,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 868
+    "5": 869
    }
   },
   "Ahmed Bakry": {
@@ -1081,9 +1081,9 @@
    }
   ]
  },
- "watchCursor": 3,
- "watchAt": "2026-12-17T05:38:05.736Z",
- "watchAtText": "17 Dec, 09:32",
+ "watchCursor": 32,
+ "watchAt": "2026-12-17T05:59:14.742Z",
+ "watchAtText": "17 Dec, 09:53",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
