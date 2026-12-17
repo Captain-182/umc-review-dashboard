@@ -7,7 +7,7 @@
   "4": 72,
   "5": 870
  },
- "lastCheck": "17 Dec, 18:07",
+ "lastCheck": "17 Dec, 18:28",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -1124,9 +1124,9 @@
    }
   ]
  },
- "watchCursor": 88,
- "watchAt": "2026-12-17T14:13:41.163Z",
- "watchAtText": "17 Dec, 18:07",
+ "watchCursor": 18,
+ "watchAt": "2026-12-17T14:34:50.589Z",
+ "watchAtText": "17 Dec, 18:28",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
