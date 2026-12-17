@@ -1,13 +1,13 @@
 {
- "total": 1197,
+ "total": 1198,
  "stars": {
   "1": 143,
   "2": 33,
   "3": 80,
   "4": 72,
-  "5": 869
+  "5": 870
  },
- "lastCheck": "17 Dec, 10:35",
+ "lastCheck": "17 Dec, 10:56",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -34,7 +34,8 @@
   "16 Dec, 04:43: 1,194 → 1,195 (5 star +1)",
   "16 Dec, 08:51: found by public search: Haja Kuthbudeen",
   "16 Dec, 19:41: 1,195 → 1,196 (5 star +1)",
-  "17 Dec, 09:04: 1,196 → 1,197 (5 star +1)"
+  "17 Dec, 09:04: 1,196 → 1,197 (5 star +1)",
+  "17 Dec, 10:56: 1,197 → 1,198 (5 star +1)"
  ],
  "history": [
   {
@@ -257,6 +258,17 @@
     "3": 80,
     "4": 72,
     "5": 869
+   }
+  },
+  {
+   "at": "17 Dec, 10:56",
+   "total": 1198,
+   "stars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 870
    }
   }
  ],
@@ -616,61 +628,61 @@
   "Obaid Alzaabi": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   },
   "Kazi Masum": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   },
   "Mohammad Almzrouei": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   },
   "Saif Almazrouei": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   },
   "Hashel Alsereidi": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   },
   "Ahmed Bakry": {
@@ -976,61 +988,61 @@
   "Samsung": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   },
   "Rana": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   },
   "Yousif Almarzooqi": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   },
   "Medhat Abbas": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   },
   "Rahamathullah Noormohamed": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1197,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 869
+    "5": 870
    }
   }
  },
@@ -1081,9 +1093,9 @@
    }
   ]
  },
- "watchCursor": 82,
- "watchAt": "2026-12-17T06:41:32.629Z",
- "watchAtText": "17 Dec, 10:35",
+ "watchCursor": 10,
+ "watchAt": "2026-12-17T07:02:41.269Z",
+ "watchAtText": "17 Dec, 10:56",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
