@@ -1,13 +1,13 @@
 {
- "total": 1199,
+ "total": 1198,
  "stars": {
   "1": 143,
   "2": 33,
   "3": 80,
   "4": 72,
-  "5": 871
+  "5": 870
  },
- "lastCheck": "17 Dec, 12:00",
+ "lastCheck": "17 Dec, 12:21",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -36,7 +36,8 @@
   "16 Dec, 19:41: 1,195 → 1,196 (5 star +1)",
   "17 Dec, 09:04: 1,196 → 1,197 (5 star +1)",
   "17 Dec, 10:56: 1,197 → 1,198 (5 star +1)",
-  "17 Dec, 11:17: 1,198 → 1,199 (5 star +1)"
+  "17 Dec, 11:17: 1,198 → 1,199 (5 star +1)",
+  "17 Dec, 12:21: 1,199 → 1,198 (5 star −1)"
  ],
  "history": [
   {
@@ -282,6 +283,17 @@
     "4": 72,
     "5": 871
    }
+  },
+  {
+   "at": "17 Dec, 12:21",
+   "total": 1198,
+   "stars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 870
+   }
   }
  ],
  "watch": {
@@ -328,13 +340,13 @@
   "ahmed Alhamadi": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 870
    }
   },
   "Humaid ALAMERI": {
@@ -344,61 +356,61 @@
   "You Suf": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 870
    }
   },
   "Aamer Alamri": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 870
    }
   },
   "عبدالله المنصوري": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 870
    }
   },
   "محمد اليماحي": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 870
    }
   },
   "ALI ALHATTALI": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1198,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 870
    }
   },
   "Abdulla ALHattali": {
@@ -1105,9 +1117,9 @@
    }
   ]
  },
- "watchCursor": 89,
- "watchAt": "2026-12-17T08:06:24.126Z",
- "watchAtText": "17 Dec, 12:00",
+ "watchCursor": 21,
+ "watchAt": "2026-12-17T08:27:33.177Z",
+ "watchAtText": "17 Dec, 12:21",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
