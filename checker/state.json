@@ -7,7 +7,7 @@
   "4": 72,
   "5": 871
  },
- "lastCheck": "18 Dec, 15:04",
+ "lastCheck": "18 Dec, 16:10",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -973,13 +973,13 @@
   "عبد الله اليعقوبي": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Melville AS": {
@@ -997,25 +997,25 @@
   "Waleed AlShamsi": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Ahmad Tayel": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Muhammad Ajmal Siddiqui": {
@@ -1065,25 +1065,25 @@
   "Samsung": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Rana": {
    "status": "showing",
    "since": "18 Dec, 12:51",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    },
    "showingSince": "18 Dec, 08:20",
    "kind": "hidden",
@@ -1175,9 +1175,9 @@
    }
   ]
  },
- "watchCursor": 71,
- "watchAt": "2026-12-18T11:10:18.986Z",
- "watchAtText": "18 Dec, 15:04",
+ "watchCursor": 92,
+ "watchAt": "2026-12-18T12:16:27.807Z",
+ "watchAtText": "18 Dec, 16:10",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
