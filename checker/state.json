@@ -7,7 +7,7 @@
   "4": 72,
   "5": 871
  },
- "lastCheck": "18 Dec, 16:10",
+ "lastCheck": "18 Dec, 17:16",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -705,61 +705,61 @@
   "Obaid Alzaabi": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Kazi Masum": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Mohammad Almzrouei": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Saif Almazrouei": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Hashel Alsereidi": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Ahmed Bakry": {
@@ -1094,37 +1094,37 @@
   "Yousif Almarzooqi": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Medhat Abbas": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   },
   "Rahamathullah Noormohamed": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1200,
+   "seenTotal": 1199,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 872
+    "5": 871
    }
   }
  },
@@ -1175,9 +1175,9 @@
    }
   ]
  },
- "watchCursor": 92,
- "watchAt": "2026-12-18T12:16:27.807Z",
- "watchAtText": "18 Dec, 16:10",
+ "watchCursor": 26,
+ "watchAt": "2026-12-18T13:22:36.917Z",
+ "watchAtText": "18 Dec, 17:16",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
