@@ -7,7 +7,7 @@
   "4": 72,
   "5": 872
  },
- "lastCheck": "18 Dec, 08:20",
+ "lastCheck": "18 Dec, 09:26",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -43,7 +43,8 @@
   "17 Dec, 20:43: no longer found by public search, public total did not drop (hidden): Rana",
   "17 Dec, 22:10: 1,198 → 1,199 (5 star +1)",
   "18 Dec, 02:42: back in public search: Rana",
-  "18 Dec, 08:20: 1,199 → 1,200 (5 star +1)"
+  "18 Dec, 08:20: 1,199 → 1,200 (5 star +1)",
+  "18 Dec, 09:26: no longer found by public search, public total did not drop (hidden): Rana"
  ],
  "history": [
   {
@@ -691,61 +692,61 @@
   "Obaid Alzaabi": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Kazi Masum": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Mohammad Almzrouei": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Saif Almazrouei": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Hashel Alsereidi": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Ahmed Bakry": {
@@ -983,25 +984,25 @@
   "Waleed AlShamsi": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Ahmad Tayel": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Muhammad Ajmal Siddiqui": {
@@ -1051,18 +1052,18 @@
   "Samsung": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Rana": {
-   "status": "showing",
-   "since": "18 Dec, 02:42",
+   "status": "hidden",
+   "since": "18 Dec, 09:26",
    "seenTotal": 1199,
    "seenStars": {
     "1": 143,
@@ -1071,46 +1072,45 @@
     "4": 72,
     "5": 871
    },
-   "showingSince": "17 Dec, 20:22",
+   "showingSince": "18 Dec, 08:20",
    "kind": "hidden",
    "seenDrop": 0,
-   "backAt": "18 Dec, 02:42",
-   "backFrom": "17 Dec, 20:43"
+   "wasShowing": true
   },
   "Yousif Almarzooqi": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Medhat Abbas": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Rahamathullah Noormohamed": {
    "status": "showing",
    "since": "15 Dec, 17:37",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   }
  },
@@ -1161,9 +1161,9 @@
    }
   ]
  },
- "watchCursor": 76,
- "watchAt": "2026-12-18T04:26:21.926Z",
- "watchAtText": "18 Dec, 08:20",
+ "watchCursor": 6,
+ "watchAt": "2026-12-18T05:32:37.770Z",
+ "watchAtText": "18 Dec, 09:26",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
