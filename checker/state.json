@@ -1,13 +1,13 @@
 {
- "total": 1199,
+ "total": 1200,
  "stars": {
   "1": 143,
   "2": 33,
   "3": 80,
   "4": 72,
-  "5": 871
+  "5": 872
  },
- "lastCheck": "18 Dec, 07:13",
+ "lastCheck": "18 Dec, 08:20",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -42,7 +42,8 @@
   "17 Dec, 14:34: back in public search: Rana",
   "17 Dec, 20:43: no longer found by public search, public total did not drop (hidden): Rana",
   "17 Dec, 22:10: 1,198 → 1,199 (5 star +1)",
-  "18 Dec, 02:42: back in public search: Rana"
+  "18 Dec, 02:42: back in public search: Rana",
+  "18 Dec, 08:20: 1,199 → 1,200 (5 star +1)"
  ],
  "history": [
   {
@@ -320,6 +321,17 @@
     "3": 80,
     "4": 72,
     "5": 871
+   }
+  },
+  {
+   "at": "18 Dec, 08:20",
+   "total": 1200,
+   "stars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 872
    }
   }
  ],
@@ -839,13 +851,13 @@
   "ابو خالد": {
    "status": "showing",
    "since": "13 Dec, 19:00",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Talal Murah": {
@@ -899,37 +911,37 @@
   "Usama Sarwar": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "ابوطارق الريامي": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Ali Anwer": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Ranaali alirana": {
@@ -947,13 +959,13 @@
   "عبد الله اليعقوبي": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1200,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 872
    }
   },
   "Melville AS": {
@@ -1149,9 +1161,9 @@
    }
   ]
  },
- "watchCursor": 54,
- "watchAt": "2026-12-18T03:20:05.586Z",
- "watchAtText": "18 Dec, 07:13",
+ "watchCursor": 76,
+ "watchAt": "2026-12-18T04:26:21.926Z",
+ "watchAtText": "18 Dec, 08:20",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
