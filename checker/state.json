@@ -7,7 +7,7 @@
   "4": 72,
   "5": 873
  },
- "lastCheck": "19 Dec, 19:16",
+ "lastCheck": "19 Dec, 19:38",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -47,7 +47,8 @@
   "18 Dec, 09:26: no longer found by public search, public total did not drop (hidden): Rana",
   "18 Dec, 12:51: back in public search: Rana",
   "18 Dec, 13:57: 1,200 → 1,199 (5 star −1)",
-  "19 Dec, 13:51: 1,199 → 1,201 (5 star +2)"
+  "19 Dec, 13:51: 1,199 → 1,201 (5 star +2)",
+  "19 Dec, 19:38: no longer found by public search, public total did not drop (hidden): Rana"
  ],
  "history": [
   {
@@ -1098,8 +1099,8 @@
    }
   },
   "Rana": {
-   "status": "showing",
-   "since": "18 Dec, 12:51",
+   "status": "hidden",
+   "since": "19 Dec, 19:38",
    "seenTotal": 1201,
    "seenStars": {
     "1": 143,
@@ -1108,11 +1109,10 @@
     "4": 72,
     "5": 873
    },
-   "showingSince": "18 Dec, 08:20",
+   "showingSince": "19 Dec, 19:16",
    "kind": "hidden",
    "seenDrop": 0,
-   "backAt": "18 Dec, 12:51",
-   "backFrom": "18 Dec, 09:26"
+   "wasShowing": true
   },
   "Yousif Almarzooqi": {
    "status": "showing",
@@ -1198,9 +1198,9 @@
    }
   ]
  },
- "watchCursor": 89,
- "watchAt": "2026-12-19T15:23:01.041Z",
- "watchAtText": "19 Dec, 19:16",
+ "watchCursor": 19,
+ "watchAt": "2026-12-19T15:44:08.612Z",
+ "watchAtText": "19 Dec, 19:38",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
