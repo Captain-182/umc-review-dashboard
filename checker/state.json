@@ -7,7 +7,7 @@
   "4": 72,
   "5": 873
  },
- "lastCheck": "19 Dec, 13:51",
+ "lastCheck": "19 Dec, 14:13",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -888,13 +888,13 @@
   "ابو خالد": {
    "status": "showing",
    "since": "13 Dec, 19:00",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Talal Murah": {
@@ -948,37 +948,37 @@
   "Usama Sarwar": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "ابوطارق الريامي": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Ali Anwer": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Ranaali alirana": {
@@ -996,13 +996,13 @@
   "عبد الله اليعقوبي": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Melville AS": {
@@ -1198,9 +1198,9 @@
    }
   ]
  },
- "watchCursor": 54,
- "watchAt": "2026-12-19T09:58:03.998Z",
- "watchAtText": "19 Dec, 13:51",
+ "watchCursor": 76,
+ "watchAt": "2026-12-19T10:19:20.825Z",
+ "watchAtText": "19 Dec, 14:13",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
