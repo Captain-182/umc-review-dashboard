@@ -7,7 +7,7 @@
   "4": 72,
   "5": 873
  },
- "lastCheck": "19 Dec, 14:34",
+ "lastCheck": "19 Dec, 14:55",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -416,13 +416,13 @@
   "ahmed Alhamadi": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Humaid ALAMERI": {
@@ -432,25 +432,25 @@
   "You Suf": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Aamer Alamri": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "عبدالله المنصوري": {
@@ -1198,9 +1198,9 @@
    }
   ]
  },
- "watchCursor": 7,
- "watchAt": "2026-12-19T10:40:52.775Z",
- "watchAtText": "19 Dec, 14:34",
+ "watchCursor": 41,
+ "watchAt": "2026-12-19T11:02:09.757Z",
+ "watchAtText": "19 Dec, 14:55",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
