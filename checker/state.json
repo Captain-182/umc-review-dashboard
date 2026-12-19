@@ -7,7 +7,7 @@
   "4": 72,
   "5": 875
  },
- "lastCheck": "19 Dec, 21:02",
+ "lastCheck": "19 Dec, 22:09",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -665,37 +665,37 @@
   "Abdulmunem /Mohamad": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1201,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 873
+    "5": 875
    }
   },
   "RUTWA TOURISM ACCTS": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1201,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 873
+    "5": 875
    }
   },
   "Ahmed Ewidah": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1201,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 873
+    "5": 875
    }
   },
   "Mohamed Alkhyeli": {
@@ -705,49 +705,49 @@
   "M7MD": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1201,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 873
+    "5": 875
    }
   },
   "ali hussain": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1201,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 873
+    "5": 875
    }
   },
   "Hamad Eisa": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1201,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 873
+    "5": 875
    }
   },
   "Ahmed Alhmmadi": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1201,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 873
+    "5": 875
    }
   },
   "Obaid Alzaabi": {
@@ -861,13 +861,13 @@
   "Haja Kuthbudeen": {
    "status": "showing",
    "since": "16 Dec, 08:51",
-   "seenTotal": 1201,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 873
+    "5": 875
    }
   },
   "samar kumar": {
@@ -897,13 +897,13 @@
   "بو مانع": {
    "status": "showing",
    "since": "13 Dec, 19:00",
-   "seenTotal": 1201,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 873
+    "5": 875
    }
   },
   "عبدالله غيث راشد الحمادي": {
@@ -913,13 +913,13 @@
   "ابو خالد": {
    "status": "showing",
    "since": "13 Dec, 19:00",
-   "seenTotal": 1202,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 874
+    "5": 875
    }
   },
   "Talal Murah": {
@@ -1222,9 +1222,9 @@
    }
   ]
  },
- "watchCursor": 37,
- "watchAt": "2026-12-19T17:09:01.997Z",
- "watchAtText": "19 Dec, 21:02",
+ "watchCursor": 62,
+ "watchAt": "2026-12-19T18:15:09.445Z",
+ "watchAtText": "19 Dec, 22:09",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
