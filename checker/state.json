@@ -1,13 +1,13 @@
 {
- "total": 1199,
+ "total": 1201,
  "stars": {
   "1": 143,
   "2": 33,
   "3": 80,
   "4": 72,
-  "5": 871
+  "5": 873
  },
- "lastCheck": "19 Dec, 00:00",
+ "lastCheck": "19 Dec, 13:51",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -46,7 +46,8 @@
   "18 Dec, 08:20: 1,199 → 1,200 (5 star +1)",
   "18 Dec, 09:26: no longer found by public search, public total did not drop (hidden): Rana",
   "18 Dec, 12:51: back in public search: Rana",
-  "18 Dec, 13:57: 1,200 → 1,199 (5 star −1)"
+  "18 Dec, 13:57: 1,200 → 1,199 (5 star −1)",
+  "19 Dec, 13:51: 1,199 → 1,201 (5 star +2)"
  ],
  "history": [
   {
@@ -358,6 +359,17 @@
     "4": 72,
     "5": 871
    }
+  },
+  {
+   "at": "19 Dec, 13:51",
+   "total": 1201,
+   "stars": {
+    "1": 143,
+    "2": 33,
+    "3": 80,
+    "4": 72,
+    "5": 873
+   }
   }
  ],
  "watch": {
@@ -444,145 +456,145 @@
   "عبدالله المنصوري": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "محمد اليماحي": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "ALI ALHATTALI": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Abdulla ALHattali": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Shakeeb Kld": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Jabir Al Yassi": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Yaseen Moussalli": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "M. R Mr": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Muhammad Ramzan": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "osama Almaisary": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Usman Shahzad": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Omair Almansoori": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Ali Almansoori": {
@@ -592,73 +604,73 @@
   "Fathima Gulale": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Mumtaz Malik": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Uae Sayt": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Abdulmunem /Mohamad": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "RUTWA TOURISM ACCTS": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Ahmed Ewidah": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Mohamed Alkhyeli": {
@@ -668,49 +680,49 @@
   "M7MD": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "ali hussain": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Hamad Eisa": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Ahmed Alhmmadi": {
    "status": "showing",
    "since": "13 Dec, 15:40",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Obaid Alzaabi": {
@@ -776,61 +788,61 @@
   "Ahmed Bakry": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "salem almur": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Hikmat Khan": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Agha Hamza": {
    "status": "showing",
    "since": "13 Dec, 15:50",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "Haja Kuthbudeen": {
    "status": "showing",
    "since": "16 Dec, 08:51",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "samar kumar": {
@@ -860,13 +872,13 @@
   "بو مانع": {
    "status": "showing",
    "since": "13 Dec, 19:00",
-   "seenTotal": 1199,
+   "seenTotal": 1201,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 871
+    "5": 873
    }
   },
   "عبدالله غيث راشد الحمادي": {
@@ -1186,9 +1198,9 @@
    }
   ]
  },
- "watchCursor": 18,
- "watchAt": "2026-12-18T20:06:58.267Z",
- "watchAtText": "19 Dec, 00:00",
+ "watchCursor": 54,
+ "watchAt": "2026-12-19T09:58:03.998Z",
+ "watchAtText": "19 Dec, 13:51",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
