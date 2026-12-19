@@ -7,7 +7,7 @@
   "4": 72,
   "5": 875
  },
- "lastCheck": "19 Dec, 22:09",
+ "lastCheck": "19 Dec, 23:15",
  "events": [
   "11 Dec, 14:06: 1,182 → 1,181 (5 star −1)",
   "12 Dec, 23:28: 1,181 → 1,184 (5 star +3)",
@@ -973,37 +973,37 @@
   "Usama Sarwar": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1202,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 874
+    "5": 875
    }
   },
   "ابوطارق الريامي": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1202,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 874
+    "5": 875
    }
   },
   "Ali Anwer": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1202,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 874
+    "5": 875
    }
   },
   "Ranaali alirana": {
@@ -1021,13 +1021,13 @@
   "عبد الله اليعقوبي": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1202,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 874
+    "5": 875
    }
   },
   "Melville AS": {
@@ -1045,25 +1045,25 @@
   "Waleed AlShamsi": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1202,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 874
+    "5": 875
    }
   },
   "Ahmad Tayel": {
    "status": "showing",
    "since": "14 Dec, 06:24",
-   "seenTotal": 1202,
+   "seenTotal": 1203,
    "seenStars": {
     "1": 143,
     "2": 33,
     "3": 80,
     "4": 72,
-    "5": 874
+    "5": 875
    }
   },
   "Muhammad Ajmal Siddiqui": {
@@ -1222,9 +1222,9 @@
    }
   ]
  },
- "watchCursor": 62,
- "watchAt": "2026-12-19T18:15:09.445Z",
- "watchAtText": "19 Dec, 22:09",
+ "watchCursor": 84,
+ "watchAt": "2026-12-19T19:21:16.907Z",
+ "watchAtText": "19 Dec, 23:15",
  "audit": {
   "at": "13 Dec, 16:20",
   "total": 833,
